@@ -129,7 +129,7 @@ More: [prompting tips](https://zolid.dev/docs/agent-tools#prompting-tips) and [r
 
 **Is it open source?** No. zolid-mcp is free to use, including commercially, and the models you make are yours. This repository holds the docs pointer and the issue tracker.
 
-**Where do I report a bug or ask for something?** [Open an issue](../../issues) here.
+**Where do I report a bug or ask for something?** [Open an issue](../../issues) here, or just ask your agent: zolid-mcp's `report` tool drafts the issue, shows it to you and files it from your own GitHub account once you say yes.
 
 ---
 
