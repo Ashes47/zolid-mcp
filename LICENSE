@@ -1,0 +1,40 @@
+Zolid License (zolid-mcp)
+
+Copyright (c) 2026 Cognitobit Innovations Private Limited. All rights reserved.
+
+This license covers the zolid-mcp package, including the Zolid engine and the
+Zolid web app bundled inside it (together, "the Software").
+
+1. Use. You may install and use the Software free of charge, on any number of
+   devices, for personal and commercial purposes, and connect it to any AI agent.
+
+2. What you make is yours. Models, files and other output you create with the
+   Software belong to you. We place no restrictions on how you use them,
+   including selling them or the things you make from them.
+
+3. What you may not do. You may not:
+   a. sell, rent, sublicense or redistribute the Software, or copies or
+      modified versions of it, except by installing it from the official npm
+      package (for example with npx);
+   b. reverse engineer, decompile or disassemble the Software, except where
+      the law gives you a right to do so;
+   c. remove or change copyright or license notices.
+
+4. Online services. If you use Zolid's online services (for example syncing or
+   sharing through an account), the Zolid Terms of Use at
+   https://zolid.dev/terms and the Privacy Policy at https://zolid.dev/privacy
+   also apply.
+
+5. No warranty. The Software is provided "as is", without warranties of any
+   kind. Check every model before you print or manufacture it. To the extent
+   the law allows, Cognitobit is not liable for any damages arising from the
+   Software, and its total liability is limited to 100 US dollars.
+
+6. Ending. This license ends automatically if you break it. When it ends, you
+   must stop using the Software and delete your copies.
+
+7. Law. This license is governed by the laws of India, as they apply in the
+   State of Haryana, as described in the Zolid Terms of Use.
+
+Contact: support@zolid.dev
+Cognitobit Innovations Private Limited, #387, Anand Nagar, Rewari, Haryana 123401, India
