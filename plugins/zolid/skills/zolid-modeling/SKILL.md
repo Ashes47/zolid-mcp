@@ -1,0 +1,63 @@
+---
+name: zolid-modeling
+description: How to get good 3D models out of Zolid (the zolid MCP tools help, build, import, look, history, export, print, world, projects, report). Use when the user asks for a 3D model, a part to print, a game or web asset, a robot, a render or a video, or anything built with Zolid.
+---
+
+# Modeling well with Zolid
+
+Zolid is a local 3D studio driven through ten MCP tools: `help`, `build`, `import`, `look`, `history`, `export`, `print`, `world`, `projects`, `report`. You write **Pipe**, Zolid's 3D language; each `build` call is one step, shown live in the user's browser.
+
+## Start
+
+- Call `help` (no topic) **once** before the first build: the Pipe reference, Zolid's rules and pitfalls, and the list of topics. Read a topic (`help {topic:"rig"}`, `"print"`, `"materials"`, `"sculpt"`, `"export"`, …) only when the task needs it.
+- `build {project:"Phone stand", code}` switches to or creates a project. Show the user the `Watch live` link from the first result.
+- Get real dimensions and the purpose. Set `units("mm")` for anything physical.
+
+## Build in small steps
+
+- One meaningful step per `build`: "base", "holes", "lid". Names persist between steps, so later steps reuse earlier numbers and parts.
+- Put the sizes at the top as named numbers, so resizing is one edit.
+- **Name every part.** Every top-level mesh variable becomes a visible part; give helpers and cutters a leading `_` (`_hole = cyl(...)`). Separate parts (`lid`, `body`) keep multi-colour prints and per-part exports possible.
+- `at=` is a primitive's centre; `z0=` puts its base at that height. Stand printed parts on the bed (`z0=0`).
+- A failed build changes nothing: read the error and fix the code. `history {action:"undo"}` removes a step; `history {action:"checkpoint"}` before a risky change, `rollback` to return; `history {action:"edit", tag:"2", code}` rewrites an earlier step and replays the rest.
+- Rocks, buildings and towns: use the `world` tool instead of modelling them.
+
+## Materials and colour
+
+- Use the material library by name: `help {query:"oak"}` (or `"brushed metal"`) gives ids for `mat("…")`, with the filament each prints with. `help {topic:"materials"}` covers paint and multi-colour printing.
+- `color(r, g, b)` per part for simple colours; each coloured part maps to a filament slot in a print-ready 3MF.
+
+## Reference pictures
+
+1. `import {file:"/abs/path/front.png", ref:"front"}` (also `back`, `left`, `right`, `top`, `bottom`): a square-on picture on a plain background, one subject. Not a step; the model is unchanged. Agents take PNG; convert a JPG first if it is refused.
+2. Build the overall block at the size you know; pictures carry proportions, not millimetres.
+3. `look` scores the model against each picture (`Reference match 91% (lowest 84%)`) and says where material is missing or extra. Fix the biggest differences, look again.
+
+## Look
+
+- `look` renders four views and the summary; `look {view:"front"}`, `{part:"lid"}` (measures walls, holes, flat faces), `{focus:["face","eyes"]}`. `look {render:"draft"}` is a quick photoreal shot; `good`/`best` are saved as the project's render.
+
+## Printing
+
+- `print {action:"check", printer:"a1 mini", material:"PETG"}` runs nine printability checks and says what to fix, with positions.
+- `print {action:"orient"}` recommends a better pose; `apply:true` makes it one undoable step.
+- Write the slicer file with `export {format:"3mf", print:true, printer, material}`.
+
+## Motion
+
+- A `# --- rig` section in `build` code adds joints and clips (`help {topic:"rig"}`). Add `lint(swept_collision=true)` to a clip; the summary lists collisions and motion problems.
+
+## Export
+
+- `export {format}`: `stl`, `3mf`, `glb`, `obj`, `step` (mesh), `step-exact` (Pro), `dxf`/`svg`/`pdf` outlines, `drawing`/`drawing-pdf`, `urdf`/`mjcf`/`glb-anim` for a rig, `mp4` video, `pipe`. Or `preset`: `game` (`target` unity/unreal/godot), `ar`, `robot`. Files go to `~/Zolid/<project>/exports/`.
+- Without `part`, every part is in the file.
+
+## Before you say it's done
+
+Use the `check-work` skill: look from at least two views, read the reference score, run the print check for prints, read the rig lint, then tell the user what you checked.
+
+## Bugs and ideas: the report tool
+
+When a Zolid error says the `report` tool can file it, or the user wants something Zolid can't do: call `report {kind:"bug"|"idea", title, body}` (files nothing; returns the draft), **show the user the draft and ask** whether to file it on github.com/Ashes47/zolid-mcp from their GitHub account. Only after they say yes, repeat it with `confirm:true`. Include project code only if they agree.
+
+Docs: https://zolid.dev/docs/agent-tools · recipes: https://zolid.dev/docs/recipes

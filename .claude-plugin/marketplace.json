@@ -1,0 +1,15 @@
+{
+  "name": "zolid",
+  "description": "Zolid: a free, local 3D studio your AI agent drives",
+  "owner": {
+    "name": "Zolid",
+    "url": "https://zolid.dev"
+  },
+  "plugins": [
+    {
+      "name": "zolid",
+      "source": "./plugins/zolid",
+      "description": "The zolid-mcp 3D studio, /zolid for the live view, and skills for good models and checking the work before it's done"
+    }
+  ]
+}

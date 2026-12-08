@@ -33,6 +33,15 @@ Real 3D for the web, games, printing and robots.
 claude mcp add -s user zolid -- npx -y zolid-mcp@latest
 ```
 
+Or **install as a Claude Code plugin**, in a Claude Code session:
+
+```text
+/plugin marketplace add Ashes47/zolid-mcp
+/plugin install zolid@zolid
+```
+
+The plugin adds the same server, plus `/zolid` (your projects and the live view) and two skills: modeling well with Zolid, and checking the work (views, reference score, print check, rig collisions) before saying it's done.
+
 Then ask: *"Make me a low-poly treasure chest with a lid that opens."* Your agent shows a **Watch live** link; open it and watch it build.
 
 <details>
