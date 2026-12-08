@@ -18,8 +18,8 @@ Real 3D for the web, games, printing and robots.
 
 <a href="https://zolid.dev">
   <picture>
-    <source srcset="https://zolid.dev/media/readme-loop-377cfb81.webp" type="image/webp">
-    <img src="https://zolid.dev/media/readme-loop-59fca023.gif" width="800" alt="An agent adds zolid-mcp and Zolid builds a gearbox, a case, a vase, chess pieces, a keychain and a phone stand, live">
+    <source srcset="https://zolid.dev/media/readme-loop-bb3f5203.webp" type="image/webp">
+    <img src="https://zolid.dev/media/readme-loop-9f0c25a2.gif" width="800" alt="An agent is asked for a robot arm with 4 joints; Zolid builds it part by part, then runs its joint tour">
   </picture>
 </a>
 
