@@ -1,0 +1,136 @@
+<div align="center">
+
+<a href="https://zolid.dev"><img src="https://zolid.dev/favicon.svg" width="72" alt="Zolid"></a>
+
+# Zolid
+
+### Your AI agent's 3D studio.
+**Free · local · no sign-up.**
+
+Describe what you want. Your agent builds it, step by step, on your own machine.<br>
+Real 3D for the web, games, printing and robots.
+
+[![npm](https://img.shields.io/npm/v/zolid-mcp?color=8f6dff&label=zolid-mcp)](https://www.npmjs.com/package/zolid-mcp)
+[![downloads](https://img.shields.io/npm/dm/zolid-mcp?color=8f6dff)](https://www.npmjs.com/package/zolid-mcp)
+[![docs](https://img.shields.io/badge/docs-zolid.dev-8f6dff)](https://zolid.dev/docs)
+
+[Website](https://zolid.dev) · [Docs](https://zolid.dev/docs) · [Gallery](https://zolid.dev/gallery) · [Studio](https://zolid.dev/app)
+
+<a href="https://zolid.dev">
+  <picture>
+    <source srcset="https://zolid.dev/media/readme-loop-377cfb81.webp" type="image/webp">
+    <img src="https://zolid.dev/media/readme-loop-59fca023.gif" width="800" alt="An agent adds zolid-mcp and Zolid builds a gearbox, a case, a vase, chess pieces, a keychain and a phone stand, live">
+  </picture>
+</a>
+
+</div>
+
+## Quick start
+
+**Claude Code**
+
+```sh
+claude mcp add -s user zolid -- npx -y zolid-mcp@latest
+```
+
+Then ask: *"Make me a low-poly treasure chest with a lid that opens."* Your agent shows a **Watch live** link; open it and watch it build.
+
+<details>
+<summary><b>Cursor, Claude Desktop, Codex and other agents</b></summary>
+
+**Cursor:** `~/.cursor/mcp.json`
+
+```json
+{ "mcpServers": { "zolid": { "command": "npx", "args": ["-y", "zolid-mcp@latest"] } } }
+```
+
+**Claude Desktop:** the same block in `claude_desktop_config.json`, then restart the app.
+
+**Codex**
+
+```sh
+codex mcp add zolid -- npx -y zolid-mcp@latest
+```
+
+**Any MCP client** that starts stdio servers: command `npx`, args `-y zolid-mcp@latest`.
+
+You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](https://zolid.dev/docs/connect-your-agent).
+
+</details>
+
+## Made by agents with Zolid
+
+<table>
+  <tr>
+    <td align="center"><a href="https://zolid.dev/p/desktop-robot-arm"><img src="https://zolid.dev/media/example-desktop-robot-arm-480-b18b63fb.webp" width="200" alt="Desktop robot arm"></a><br><sub>Robot arm · 4 joints</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/hinged-desk-lamp"><img src="https://zolid.dev/media/example-desk-lamp-480-ca15a279.webp" width="200" alt="Hinged desk lamp"></a><br><sub>Desk lamp · it moves</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/creature-head"><img src="https://zolid.dev/media/example-creature-head-480-c789fbf2.webp" width="200" alt="Creature head"></a><br><sub>Creature · sculpted</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/clockwork-orrery"><img src="https://zolid.dev/media/example-clockwork-orrery-480-4412e001.webp" width="200" alt="Clockwork orrery"></a><br><sub>Orrery · geared</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://zolid.dev/p/castle-gate-diorama"><img src="https://zolid.dev/media/example-castle-gate-diorama-480-e4831831.webp" width="200" alt="Castle gate diorama"></a><br><sub>Game diorama</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/fox-bust"><img src="https://zolid.dev/media/example-fox-bust-480-6302aa94.webp" width="200" alt="Fox bust"></a><br><sub>Fox · by an agent</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/planetary-gear-demo"><img src="https://zolid.dev/media/example-planetary-gears-480-735813f8.webp" width="200" alt="Planetary gears"></a><br><sub>Planetary gears</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/dragon-egg"><img src="https://zolid.dev/media/example-dragon-egg-480-e94a257f.webp" width="200" alt="Dragon egg"></a><br><sub>Dragon egg</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Click any model to spin it in 3D. More in the <a href="https://zolid.dev/gallery">gallery</a>.</sub></p>
+
+## What you can make
+
+| For | You get |
+|---|---|
+| **The web** | GLB with real materials and textures, path-traced renders, MP4 turntables for product pages |
+| **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot |
+| **3D printing** | STL and print-ready 3MF, nine printability checks for 34 printers, auto-orient |
+| **Robots** | URDF and MJCF with joints that really move |
+| **CAD and CNC** | STEP, technical drawings with real fits (ISO 286), laser and CNC outlines |
+| **Video** | Path-traced turntables and motion clips as MP4, rendered on your machine |
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["You: 'make me a robot arm'"] --> B["Your agent<br>(Claude Code, Cursor, Codex…)"]
+  B -- "writes Pipe, Zolid's 3D language" --> C["zolid-mcp<br>3D engine on your machine"]
+  C -- "every step, live" --> D["Live view<br>in your browser"]
+  C --> E["Files: GLB · STL · 3MF · URDF · STEP · MP4"]
+```
+
+Your agent writes **Pipe**, a small, readable 3D language it learns from one `help` call. zolid-mcp builds each step with a real 3D engine, checks it (watertight, printable, collisions), and shows it live in your browser. Every step is kept, so you can say *"make the walls 2 mm thicker"* and only that changes.
+
+## Local by design
+
+- **Runs on your device.** The 3D engine runs inside zolid-mcp. Your models stay in plain folders in `~/Zolid/`.
+- **Nothing uploaded.** Signed out (the default), zolid-mcp sends nothing anywhere. It only downloads engine modules the first time a feature needs one, each checked against its sha256.
+- **No sign-up.** No account, no API key, no limits. An optional free account syncs projects between your machines.
+- **Works offline** once a feature has been used.
+
+## Try asking
+
+- *"A glossy 3D version of our logo as a GLB for the landing page, plus a 1080p turntable video."*
+- *"A low-poly treasure chest with a lid that opens, game-ready for Godot."*
+- *"A two-finger gripper with real joints; export it for ROS."*
+- *"A phone stand at 65° with a cable slot, checked for my Bambu A1 mini."*
+- *"Sculpt a little dragon head and render it on a walnut plinth."*
+
+More: [prompting tips](https://zolid.dev/docs/agent-tools#prompting-tips) and [recipes](https://zolid.dev/docs/recipes).
+
+## No agent? Use the studio
+
+[zolid.dev/app](https://zolid.dev/app) is the same studio in your browser: free, local, no sign-up. Write Pipe yourself, import files, sculpt, rig, print-check and render.
+
+## FAQ
+
+**Is it really free?** Yes. Everything that runs on your device is free, with no limits. [Pro](https://zolid.dev/pricing) adds exact STEP for CAD/CAM, unlimited private projects in your account, private links and more storage.
+
+**Which agents work?** Any MCP client that can start a local server: Claude Code, Cursor, Claude Desktop, Codex and more. Hosted chats that can't run programs on your computer can use the [studio](https://zolid.dev/app) instead.
+
+**Is it open source?** No. zolid-mcp is free to use, including commercially, and the models you make are yours. This repository holds the docs pointer and the issue tracker.
+
+**Where do I report a bug or ask for something?** [Open an issue](../../issues) here.
+
+---
+
+<div align="center"><sub><a href="https://zolid.dev">zolid.dev</a> · <a href="https://www.npmjs.com/package/zolid-mcp">npm</a> · <a href="https://zolid.dev/docs">docs</a> · <a href="https://zolid.dev/terms">terms</a> · <a href="https://zolid.dev/privacy">privacy</a></sub></div>

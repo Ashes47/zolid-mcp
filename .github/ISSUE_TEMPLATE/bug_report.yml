@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in zolid-mcp or the Zolid studio doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A few details help us fix it fast. Please don't paste login tokens or anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you asked for, what you expected, and what you got instead.
+      placeholder: I asked my agent to export a URDF of the lamp and the joints pivot about the base…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The prompt or the Pipe code (`history {action:"code"}` prints it), and the steps. A `.pipe` file attached is perfect.
+    validations:
+      required: false
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - zolid-mcp (my agent)
+        - The live view (browser tab from zolid-mcp)
+        - The studio on zolid.dev
+        - The website (gallery, docs, account)
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      placeholder: Claude Code, Cursor, Claude Desktop, Codex…
+  - type: input
+    id: version
+    attributes:
+      label: zolid-mcp version
+      description: "`npx zolid-mcp --version`"
+      placeholder: "0.10.3"
+  - type: input
+    id: os
+    attributes:
+      label: OS and browser
+      placeholder: macOS 15, Chrome 140
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Error text, screenshots, the file you exported.

@@ -1,0 +1,29 @@
+name: Feature request
+description: Something you'd like Zolid or your agent to be able to do
+labels: ["idea"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to make or do?
+      description: Start with what you're trying to build, then what's missing.
+      placeholder: I make game props and would like…
+    validations:
+      required: true
+  - type: dropdown
+    id: for
+    attributes:
+      label: Mostly for
+      options:
+        - The web
+        - Games
+        - 3D printing
+        - Robots
+        - CAD / CNC / laser
+        - Renders and video
+        - Something else
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?
+      description: Other tools or workarounds, if any.

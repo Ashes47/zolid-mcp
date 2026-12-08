@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Docs
+    url: https://zolid.dev/docs
+    about: Setup, the agent tools, the Pipe language and recipes.
+  - name: Troubleshooting
+    url: https://zolid.dev/docs/troubleshooting
+    about: Common problems and their fixes.
+  - name: Privacy or account questions
+    url: https://zolid.dev/privacy
+    about: How Zolid handles your data.
