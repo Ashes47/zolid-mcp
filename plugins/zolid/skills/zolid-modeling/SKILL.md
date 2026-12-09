@@ -46,6 +46,7 @@ Zolid is a local 3D studio driven through ten MCP tools: `help`, `build`, `impor
 ## Motion
 
 - A `# --- rig` section in `build` code adds joints and clips (`help {topic:"rig"}`). Add `lint(swept_collision=true)` to a clip; the summary lists collisions and motion problems.
+- 2D characters (`help {topic:"rig2d"}`): `import {file, as:"art"}` keeps an SVG with the project; a rig stage loads it with `load_svg("hero.svg")` and its shape ids are the parts. The SVG is text (`~/Zolid/<project>/assets/hero.svg`): edit it yourself for small changes (recolour a part's fill, nudge or redraw a path, rename ids to match the rig); ask the image model again for a new pose, style or character; suggest a vector editor for detailed drawing. Keep the part ids the rig names stable. Write the edited SVG to a file with the same name somewhere else (not over the kept copy) and import it again with `as:"art"`: the same name replaces the kept art and rebuilds the rig (no new step; if the rig fails with it, nothing changes).
 
 ## Export
 
