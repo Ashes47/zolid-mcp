@@ -29,19 +29,21 @@ Zolid is a local 3D studio driven through ten MCP tools: `help`, `build`, `impor
 
 ## Reference pictures
 
-1. `import {file:"/abs/path/front.png", ref:"front"}` (also `back`, `left`, `right`, `top`, `bottom`): a square-on picture on a plain background, one subject. Not a step; the model is unchanged. Agents take PNG; convert a JPG first if it is refused.
+1. `import {file:"/abs/path/front.png", ref:"front"}` (also `back`, `left`, `right`, `top`, `bottom`): a square-on picture on a plain background, one subject. Not a step; the model is unchanged.
 2. Build the overall block at the size you know; pictures carry proportions, not millimetres.
-3. `look` scores the model against each picture (`Reference match 91% (lowest 84%)`) and says where material is missing or extra. Fix the biggest differences, look again.
+3. `look` scores the model against each picture (`Reference match 91% (lowest 84%)`) and says where material is missing or extra. Compare against the outline hull's score, not 100%; disagreement lines cap it. Fix the biggest differences, look again.
 
 ## Look
 
 - `look` renders four views and the summary; `look {view:"front"}`, `{part:"lid"}` (measures walls, holes, flat faces), `{focus:["face","eyes"]}`. `look {render:"draft"}` is a quick photoreal shot; `good`/`best` are saved as the project's render.
+- `look {render, camera:{eye, target}}` renders from any point; `look {details:true}` lists every part and problem. After the first look, later looks list only what changed.
 
 ## Printing
 
 - `print {action:"check", printer:"a1 mini", material:"PETG"}` runs nine printability checks and says what to fix, with positions.
 - `print {action:"orient"}` recommends a better pose; `apply:true` makes it one undoable step.
 - Write the slicer file with `export {format:"3mf", print:true, printer, material}`.
+- Threads: see help; at least a 3 mm pitch for a 1 mm deep thread on a 0.4 mm nozzle; a socket is the same thread plus the fit, a whole number of pitches away.
 
 ## Motion
 
