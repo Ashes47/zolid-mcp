@@ -14,6 +14,7 @@ Real 3D for the web, games, printing and robots.
 [![downloads](https://img.shields.io/npm/dm/zolid-mcp?color=8f6dff)](https://www.npmjs.com/package/zolid-mcp)
 [![docs](https://img.shields.io/badge/docs-zolid.dev-8f6dff)](https://zolid.dev/docs)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/ashes47/zolid-mcp)
+[![Zolid on Glama](https://glama.ai/mcp/servers/Ashes47/zolid-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Ashes47/zolid-mcp)
 
 [Website](https://zolid.dev) · [Docs](https://zolid.dev/docs) · [Gallery](https://zolid.dev/gallery) · [Studio](https://zolid.dev/app)
 
