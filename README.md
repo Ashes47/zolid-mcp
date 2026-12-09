@@ -92,7 +92,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, path-traced renders with your own lighting (HDRI, fog, transparent backgrounds), MP4 turntables for product pages, AR on any phone |
+| **The web** | GLB with real materials and textures, path-traced renders with your own lighting (HDRI, fog, transparent backgrounds), MP4 turntables for product pages, AR on iPhone, iPad and Android |
 | **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
 | **3D printing** | STL and print-ready 3MF, nine printability checks for 34 printers, auto-orient |
 | **Robots** | URDF and MJCF with joints that really move |
