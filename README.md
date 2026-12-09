@@ -92,11 +92,12 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, path-traced renders, MP4 turntables for product pages |
-| **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot |
+| **The web** | GLB with real materials and textures, path-traced renders with your own lighting (HDRI, fog, transparent backgrounds), MP4 turntables for product pages, AR on any phone |
+| **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
 | **3D printing** | STL and print-ready 3MF, nine printability checks for 34 printers, auto-orient |
 | **Robots** | URDF and MJCF with joints that really move |
 | **CAD and CNC** | STEP, technical drawings with real fits (ISO 286), laser and CNC outlines |
+| **Film and VFX tools** | USD for Houdini, Maya, Blender and Omniverse |
 | **Video** | Path-traced turntables and motion clips as MP4, rendered on your machine |
 
 ## How it works
@@ -106,7 +107,7 @@ flowchart LR
   A["You: 'make me a robot arm'"] --> B["Your agent<br>(Claude Code, Cursor, Codex…)"]
   B -- "writes Pipe, Zolid's 3D language" --> C["zolid-mcp<br>3D engine on your machine"]
   C -- "every step, live" --> D["Live view<br>in your browser"]
-  C --> E["Files: GLB · STL · 3MF · URDF · STEP · MP4"]
+  C --> E["Files: GLB · STL · 3MF · STEP · OBJ · USD<br>URDF · MJCF · SVG · DXF · PDF<br>MP4 · EXR · sprites · Spine"]
 ```
 
 Your agent writes **Pipe**, a small, readable 3D language it learns from one `help` call. zolid-mcp builds each step with a real 3D engine, checks it (watertight, printable, collisions), and shows it live in your browser. Every step is kept, so you can say *"make the walls 2 mm thicker"* and only that changes.
