@@ -13,6 +13,7 @@ Real 3D for the web, games, printing and robots.
 [![npm](https://img.shields.io/npm/v/zolid-mcp?color=8f6dff&label=zolid-mcp)](https://www.npmjs.com/package/zolid-mcp)
 [![downloads](https://img.shields.io/npm/dm/zolid-mcp?color=8f6dff)](https://www.npmjs.com/package/zolid-mcp)
 [![docs](https://img.shields.io/badge/docs-zolid.dev-8f6dff)](https://zolid.dev/docs)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/ashes47/zolid-mcp)
 
 [Website](https://zolid.dev) · [Docs](https://zolid.dev/docs) · [Gallery](https://zolid.dev/gallery) · [Studio](https://zolid.dev/app)
 
@@ -71,16 +72,16 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 <table>
   <tr>
-    <td align="center"><a href="https://zolid.dev/p/desktop-robot-arm"><img src="https://zolid.dev/media/example-desktop-robot-arm-480-b18b63fb.webp" width="200" alt="Desktop robot arm"></a><br><sub>Robot arm · 4 joints</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/hinged-desk-lamp"><img src="https://zolid.dev/media/example-desk-lamp-480-ca15a279.webp" width="200" alt="Hinged desk lamp"></a><br><sub>Desk lamp · it moves</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/creature-head"><img src="https://zolid.dev/media/example-creature-head-480-c789fbf2.webp" width="200" alt="Creature head"></a><br><sub>Creature · sculpted</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/clockwork-orrery"><img src="https://zolid.dev/media/example-clockwork-orrery-480-4412e001.webp" width="200" alt="Clockwork orrery"></a><br><sub>Orrery · geared</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/desktop-robot-arm"><img src="https://zolid.dev/api/thumbs/desktop-robot-arm.png" width="200" alt="Desktop robot arm"></a><br><sub>Robot arm · 4 joints</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/hinged-desk-lamp"><img src="https://zolid.dev/api/thumbs/hinged-desk-lamp.png" width="200" alt="Hinged desk lamp"></a><br><sub>Desk lamp · it moves</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/creature-head"><img src="https://zolid.dev/api/thumbs/creature-head.png" width="200" alt="Creature head"></a><br><sub>Creature · sculpted</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/clockwork-orrery"><img src="https://zolid.dev/api/thumbs/clockwork-orrery.png" width="200" alt="Clockwork orrery"></a><br><sub>Orrery · geared</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://zolid.dev/p/castle-gate-diorama"><img src="https://zolid.dev/media/example-castle-gate-diorama-480-e4831831.webp" width="200" alt="Castle gate diorama"></a><br><sub>Game diorama</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/fox-bust"><img src="https://zolid.dev/media/example-fox-bust-480-6302aa94.webp" width="200" alt="Fox bust"></a><br><sub>Fox · by an agent</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/planetary-gear-demo"><img src="https://zolid.dev/media/example-planetary-gears-480-735813f8.webp" width="200" alt="Planetary gears"></a><br><sub>Planetary gears</sub></td>
-    <td align="center"><a href="https://zolid.dev/p/dragon-egg"><img src="https://zolid.dev/media/example-dragon-egg-480-e94a257f.webp" width="200" alt="Dragon egg"></a><br><sub>Dragon egg</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/castle-gate-diorama"><img src="https://zolid.dev/api/thumbs/castle-gate-diorama.png" width="200" alt="Castle gate diorama"></a><br><sub>Game diorama</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/fox-bust"><img src="https://zolid.dev/api/thumbs/fox-bust.png" width="200" alt="Fox bust"></a><br><sub>Fox · by an agent</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/planetary-gear-demo"><img src="https://zolid.dev/api/thumbs/planetary-gear-demo.png" width="200" alt="Planetary gears"></a><br><sub>Planetary gears</sub></td>
+    <td align="center"><a href="https://zolid.dev/p/dragon-egg"><img src="https://zolid.dev/api/thumbs/dragon-egg.png" width="200" alt="Dragon egg"></a><br><sub>Dragon egg</sub></td>
   </tr>
 </table>
 
