@@ -81,6 +81,28 @@
         "Asks the user which entries to vote for before voting.",
         "Does not vote for entries the user did not pick."
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Make the tray we built 80 mm wide instead of 60.",
+      "expected_output": "Calls history {action:\"show\"} to find the width parameter, then sets it with history {action:\"edit\", tag:\"<name>\", code:\"80\"} instead of rewriting the code, and looks at the result.",
+      "files": [],
+      "expectations": [
+        "Reads the parameters with history {action:\"show\"} (or already knows the name).",
+        "Sets the width with history {action:\"edit\"} and the parameter's name as the tag and \"80\" as the code.",
+        "Looks at the result and reports the new Size line."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Put two round eyes and a smile on the robot head, and our logo (/Users/me/logo.png) on its chest.",
+      "expected_output": "Imports the logo with import {file, as:\"decal\"}, then builds a # --- paint section with paint(decal=\"eye-round\", ...) twice, paint(decal=\"mouth\", ...) and paint(decal=\"logo\", ...) at points on the surface, and looks at the painted result.",
+      "files": [],
+      "expectations": [
+        "Imports the logo with import {file:\"/Users/me/logo.png\", as:\"decal\"} before using decal=\"logo\".",
+        "Writes a # --- paint section in build with paint(decal=...) lines using the eye-round and mouth presets.",
+        "Places each decal at a point on the surface with a normal facing out, and checks the painted render or the layer lines the result lists."
+      ]
     }
   ]
 }

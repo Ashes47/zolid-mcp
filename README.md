@@ -44,7 +44,7 @@ Or **install as a Claude Code plugin**, in a Claude Code session:
 /plugin install zolid@zolid
 ```
 
-The plugin adds the same server, plus `/zolid` (your projects and the live view) and two skills: modeling well with Zolid, and checking the work (views, reference score, print check, rig collisions) before saying it's done.
+The plugin adds the same server, plus `/zolid` (your projects and the live view) and three skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, and picture AI on your own Gemini key.
 
 **Just the skills, for any agent** (Claude Code, Cursor, Codex and others that read agent skills), next to the MCP server above:
 
@@ -102,13 +102,13 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, path-traced renders with your own lighting (HDRI, fog, transparent backgrounds), MP4 turntables for product pages, AR on iPhone, iPad and Android |
+| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, transparent backgrounds), MP4 turntables for product pages, AR on iPhone, iPad and Android |
 | **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
-| **3D printing** | STL and print-ready 3MF, nine printability checks for 34 printers, auto-orient |
+| **3D printing** | STL and print-ready 3MF, nine printability checks for 35 printers, auto-orient |
 | **Robots** | URDF and MJCF with joints that really move |
-| **CAD and CNC** | STEP, technical drawings with real fits (ISO 286), laser and CNC outlines |
+| **CAD and CNC** | STEP, parametric sizes as sliders, technical drawings with real fits (ISO 286), laser and CNC outlines |
 | **Film and VFX tools** | USD for Houdini, Maya, Blender and Omniverse |
-| **Video** | Path-traced turntables and motion clips as MP4, rendered on your machine |
+| **Video** | Path-traced turntables and motion clips as MP4 with music and sound effects, rendered on your machine |
 
 ## How it works
 

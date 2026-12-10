@@ -4,6 +4,19 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-10: plugin 0.5.0 for zolid-mcp 0.14.0
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| check-work | `1c02a3359cc051c11c4f24172f0d7b76bc0642f65986ca982760e1a357bb7d49` | 6 | 5 / 5 |
+| picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
+| zolid (the /zolid command) | `b970027a666b3a496873871629a0c7a344c105a13516cd2ec876df1b597a0dd5` | 1 | command only |
+| zolid-modeling | `36632024a43eadb617eab742d87e34828516ae9dd9f6779a9fe054e0b0703bc7` | 9 | 9 / 5 |
+
+- Changed: zolid-modeling gains parameters (`param()`, plain top-level numbers, `history {action:"show"}` and `edit` by name), texture painting (the `# --- paint` section, decal presets, `import {as:"decal"}`, paint in `.pipe` files, undo), the light meter (`look {render, meter}`, lights in lumens and lux), the `; fix: <line>` ending of failed builds, and the critique previews (`look {style:"section"|"wire"|"scale"}`). check-work's gate 1 names the section and scale previews, gate 5 the measured thinnest wall and where parts collide, gate 8 samples that failed to load. New evals: zolid-modeling 8 (parameters) and 9 (paint), check-work 6 (walls). README: three skills (was two), 35 printers (was 34), painting, light meter, parameters and sound in What you can make.
+- Passed: `node scripts/validate-skills.mjs`.
+- Not run: the behaviour and trigger evals in a live agent session. The site's `content/skills/` (zolid worktree audit14) still has the 0.13 text.
+
 ## 2026-12-10: plugin 0.4.0 for zolid-mcp 0.13.0
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |

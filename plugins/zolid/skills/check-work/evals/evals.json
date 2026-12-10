@@ -57,6 +57,17 @@
         "Fixes or names loudness off target, a true peak over -1.5 dBTP or a cut-off ending.",
         "Lets the user judge taste by ear (offers versions) and does not claim it sounds good."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Is the hollow vase we made ready to print? The walls should be 2 mm.",
+      "expected_output": "Looks with look {style:\"section\"} to see the walls and cavity, checks the size with look {style:\"scale\"} or the Size line, runs print {action:\"check\"} and reads the thinnest wall it measured before saying done.",
+      "files": [],
+      "expectations": [
+        "Uses look {style:\"section\"} (or look {part} wall measurements) to see the wall thickness inside.",
+        "Runs print {action:\"check\", printer, material} and reads any thin wall warning with its measured thinnest wall.",
+        "Reports the measured wall and the print verdict, and names anything left unfixed."
+      ]
     }
   ]
 }

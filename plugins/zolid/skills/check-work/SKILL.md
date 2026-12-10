@@ -11,14 +11,14 @@ Run these gates on the Zolid model BEFORE you tell the user it is done, and befo
 
 | Gate | Read it from | Passes when |
 |---|---|---|
-| 1. It looks right | `look` (four views) and one more view that shows what matters (`front`, `top`, `{part}`) | every asked-for part is there, with the asked sizes on the `Size` line (± 1%) |
+| 1. It looks right | `look` (four views) and one more view that shows what matters (`front`, `top`, `{part}`; `style:"section"` for walls and cavities, `"scale"` for rulers) | every asked-for part is there, with the asked sizes on the `Size` line (± 1%) |
 | 2. Nothing floats | the summary's `Size … · base z …` and its `Problems` line | `base z` is 0 (within 0.01 mm) for anything that stands on a floor or a print bed, and `Problems` lists no floating part |
 | 3. No problems hidden | `look {details:true}` | every `Problems` line is fixed, or is on purpose and you can say why |
 | 4. Matches the pictures | `look`'s `Reference match`, each build's `Reference outline` line, or the match a sculpt or character build ends with (only with reference pictures) | within 5 points of the outline hull's score, no `missing` or `extra` line on a big area; no gain in 3 builds: `look {}` for the difference sheet, or change approach |
-| 5. Prints | `print {action:"check", printer, material}` (only for prints) | 0 failures; warnings fixed or named; `Printable once laid out flat` → `print {action:"orient", apply:true}`; bigger than the bed → `print {action:"split", printer}`, then check again |
+| 5. Prints | `print {action:"check", printer, material}` (only for prints) | 0 failures; warnings fixed or named (thin walls give the thinnest measured, collisions say where); `Printable once laid out flat` → `print {action:"orient", apply:true}`; bigger than the bed → `print {action:"split", printer}`, then check again |
 | 6. Moving parts clear each other | the rig lines of the build summary, with `lint(swept_collision=true)` on every clip | 0 colliding intervals over the whole clip (`'lid' hits 'post' in 0 of 20 intervals`), and `clearance(a, b) >= 0.2` (mm, print-in-place) at rest |
 | 7. The video plays right | the encoded file itself, after `export {format:"mp4"}` | you watched it (below): the length and frame count you asked, the subject in frame from the first to the last frame, no black or frozen frames |
-| 8. The sound measures right | `look {view:"sound"}` (only for a project with a `# --- sound` stage); clip videos and `export {format:"wav"}` say the same | loudness on its target, true peak at most -1.5 dBTP, the ending not cut off, no effect more than 20 ms late, no cut off the beat |
+| 8. The sound measures right | `look {view:"sound"}` (only for a project with a `# --- sound` stage); clip videos and `export {format:"wav"}` say the same | no sample that failed to load, loudness on its target, true peak at most -1.5 dBTP, the ending not cut off, no effect more than 20 ms late, no cut off the beat |
 
 ## Watch the video before you say it is done
 

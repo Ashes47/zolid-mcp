@@ -24,12 +24,13 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 | An enclosure, motor bracket or game prop | `build` with `template("enclosure"\|"bracket"\|"prop", …)` (`help {topic:"templates"}`) → `print {action:"check"}` | as a print, or a game asset |
 | A model from pictures | `import {file, ref:"front"}` (one per view) → `build` → `look` (read `Reference match`) | any format below |
 | A model from an AI-made mesh | `import {file, clean:true}`: overlapping or open meshes become one solid (detail under 1/192 of the longest side is lost; textures dropped) | any format below |
-| A product shot | `build` → `look {render:"good"}` (`scene` for sky, lights) | the PNG render; `export {format:"exr"}` for compositing |
+| A product shot | `build` → `look {render:"good"}` (`scene` for sky, lights in lumens or lux; `meter` reads the light, below) | the PNG render; `export {format:"exr"}` for compositing |
 | A video or promo | `build` (+ `# --- rig` clip, or a turntable) → `export {format:"mp4"}` (`webm`/`mov` keep transparency); `help {topic:"video"}` | MP4; watch it before you say done |
 | A video or web page made in code | `build` (+ rig) → `export {format:"video-kit"}` (works offline; the result shows a contact sheet of the shots) → edit `kit.js` → `node render.mjs` | zip: GLB, studio look, shots and paths, three.js page, frame renderer |
 | A short animated story | 2D character (below) → `import {file, as:"background"}` → `build` with `# --- story` (`help {topic:"story"}`) | `export {format:"mp4"}`: a project with a story exports the story |
 | Music or sound effects | `build` with `# --- sound` (`help {topic:"sound"}`) → `look {view:"sound"}` | `export {format:"wav"}`; videos and `preset:"game"` carry it |
 | A building or game level checked | `world {action:"building", level:{kit:"house"}}` (or a town): rooms, doors and reach, info only; `world {action:"level"}` for a level | the check's words and picture |
+| A painted look: eyes, a logo, a gradient | `build` with `# --- paint` (below) | baked into one texture: `glb`, renders, AR, `preset:"game"` |
 | A 3D game asset | `build` (or `world` for rocks, kits, towns) → `look {style:"wireframe"}`; `projects {action:"game", name:"<folder>"}` keeps a Godot, Unity or Blender folder updated on every change (reload plugins included) | `export {preset:"game", target:"godot"\|"unity"\|"unreal"}`: GLB with LODs and collision hulls |
 | A 2D game sprite stack | `build` (chunky shapes read best) → `export {format:"sprite-stack"}` | PNG strip of Z-slices + JSON manifest |
 | A moving 3D mechanism | `build` with `# --- rig` (`help {topic:"rig"}`), `lint(swept_collision=true)` | `glb-anim`, or `mp4` to show it |
@@ -45,10 +46,10 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 ## Build in small steps
 
 - One meaningful step per `build`: "base", "holes", "lid". Names persist between steps, so later steps reuse earlier numbers and parts.
-- Put the sizes at the top as named numbers, so resizing is one edit.
+- Put the sizes at the top as named numbers (`w = 40`), or `w = param("Width", 40, min=20, max=200, step=1, unit="mm")` for a label and range: both become sliders in the studio. `history {action:"show"}` lists the parameters; `history {action:"edit", tag:"w", code:"55"}` sets one and replays the later steps (one `undo` takes it back; out of range is refused).
 - **Name every part.** Every top-level mesh variable becomes a visible part; give helpers and cutters a leading `_` (`_hole = cyl(...)`). Separate parts (`lid`, `body`) keep multi-colour prints and per-part exports possible.
 - `at=` is a primitive's centre; `z0=` puts its base at that height. Stand printed parts on the bed (`z0=0`).
-- A failed build changes nothing: read the error and fix the code. `history {action:"undo"}` removes a step; `history {action:"checkpoint"}` before a risky change, `rollback` to return; `history {action:"edit", tag:"2", code}` rewrites an earlier step and replays the rest.
+- A failed build changes nothing: read the error and fix the code. An error ending in `; fix: <line>` gives a corrected line that builds (`cube` → `box`): use it. `history {action:"undo"}` removes a step; `history {action:"checkpoint"}` before a risky change, `rollback` to return; `history {action:"edit", tag:"2", code}` rewrites an earlier step and replays the rest.
 - Don't model what Zolid has: `use("std")` for screws, nuts, inserts and bearings (`help {topic:"std"}`); `template(…)` (above); saved parts through `projects {action:"parts"}` (each with a picture; `part-insert {name, version}` picks an older one; `help {topic:"parts"}`); rocks, buildings and towns with the `world` tool; creature kits (also in the studio's Library) as `kit(…)` lines in a character (below).
 - Lettering: `text3d` / `text_arc` on flat faces; on a curved or tapered part (mug, cup, lampshade, bottle, ball, inside a ring) `mug = mug | text_on("TEXT", at=(x, y, z), size=, depth=, mode="emboss"|"deboss")`; `separate=true` gives the lettering alone as its own part, for its own colour.
 - Picture shapes (`import {file, as:"inflate"|"lithophane"|"relief"}`): `import {ref:"<part>", fit, depth}` without a file re-makes one with new numbers.
@@ -60,6 +61,7 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 - Use the material library by name: `help {query:"oak"}` (or `"brushed metal"`) gives ids for `mat("…")`, with the filament each prints with. `help {topic:"materials"}` covers paint and multi-colour printing.
 - `color(r, g, b)` per part for simple colours; each coloured part maps to a filament slot in a print-ready 3MF.
 - Rainbow glass in renders: `mat("glass", dispersion=1)` (diamond has its own, 0.36).
+- Texture painting: a `# --- paint` section in `build`, one line per layer: `paint(decal="eye", at=(x, y, z), normal="front", size=8, color="#3a6fd8")` (presets `eye`, `eye-round`, `eye-closed`, `mouth`, `blush`, `face`), `paint(gradient=("#ff8800", "#2244ff"), from=, to=)`, `paint(stroke=[(x, y, z), …], color=, size=)`; `paint(texture=2048)` for detail. Your own picture: `import {file:"logo.png", as:"decal"}`, then `decal="logo"`. The section is the whole list: building it again replaces the layers, an empty one removes them, `history {action:"undo"}` takes a change back. It travels in the `.pipe` file (`export {format:"pipe"}`); details in `help {topic:"materials"}`.
 - A procedural surface that stays with the model: `mat("ceramic", shader="<formula>")`, checked at build, kept in the GLB and drawn by renders; `look {scene:{surfaces}}` overrides it for one render.
 
 ## Reference pictures
@@ -74,6 +76,8 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 
 - `look` renders four views and the summary; `look {view:"front"}`, `{part:"lid"}` (measures walls, holes, flat faces), `{focus:["face","eyes"]}`. `look {render:"draft"}` is a quick photoreal shot; `good`/`best` are saved as the project's render.
 - `look {render, camera:{eye, target}}` renders from any point; `look {details:true}` lists every part and problem. After the first look, later looks list only what changed.
+- Critique previews: `look {style:"section"}` cuts through the middle (walls, cavities), `"wire"` shows clay with feature edges, `"scale"` adds rulers in model units.
+- Lighting: `look {render, meter:{at:"lid", facing:"camera"}}` reads lux from each light, their ratio and the exposure; set lights with `lumens` (area, point) or `lux` (sun) in `scene.lights`, meter, adjust (`help {topic:"export"}`).
 
 ## Printing
 
