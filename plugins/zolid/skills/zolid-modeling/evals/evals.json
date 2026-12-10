@@ -48,6 +48,28 @@
         "Calls export {format:\"mp4\"} with the clip.",
         "Checks the encoded file (ffprobe duration and a contact sheet of frames) before telling the user it is done."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Make a 400 mm tall helmet stand for my Prusa MK4 and keep my Godot project at ~/Games/arena updated with it as a prop.",
+      "expected_output": "Builds the stand, sees it is bigger than the bed and splits it into pieces that fit, links the Godot project with the game link instead of exporting by hand.",
+      "files": [],
+      "expectations": [
+        "Calls print {action:\"split\", printer} after the check says the model is bigger than the bed, then checks the pieces again.",
+        "Calls projects {action:\"game\", name:\"~/Games/arena\"} rather than copying an export into the folder.",
+        "Does not ask the user to reimport the model in Godot after each change."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I want a 15 second web hero animation of my robot arm that I can tweak in code.",
+      "expected_output": "Takes the video-kit route: exports format video-kit, explains kit.js and node render.mjs, and points to help topic video.",
+      "files": [],
+      "expectations": [
+        "Calls export {format:\"video-kit\"} (not only mp4).",
+        "Tells the user to edit kit.js and render frames with node render.mjs.",
+        "Reads help {topic:\"video\"} or names it for the details."
+      ]
     }
   ]
 }

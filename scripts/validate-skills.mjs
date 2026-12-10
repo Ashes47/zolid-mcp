@@ -14,12 +14,13 @@ import { fileURLToPath } from "node:url";
 const SKILLS = join(dirname(fileURLToPath(import.meta.url)), "..", "plugins", "zolid", "skills");
 const TOOLS = ["help", "build", "import", "look", "history", "export", "print", "world", "projects", "report"];
 const HELP_TOPICS = [
-  "deform", "curves", "uv", "remesh", "scene", "lang", "rig", "rig2d", "sculpt", "materials", "pictures", "picture-ai",
-  "import", "export", "print", "projects", "world", "report",
+  "deform", "curves", "uv", "remesh", "scene", "lang", "grammar", "std", "templates", "parts", "rig", "rig2d", "character",
+  "sculpt", "materials", "pictures", "picture-ai", "import", "export", "video", "print", "projects", "world", "report",
 ];
 const EXPORT_FORMATS = [
   "stl", "3mf", "glb", "step", "obj", "step-exact", "dxf", "svg", "pdf", "ai", "png", "drawing", "drawing-pdf",
-  "urdf", "mjcf", "glb-anim", "anim-svg", "sprites", "spine", "usda", "pipe", "mp4", "webm", "mov", "exr", "sprite-stack",
+  "urdf", "mjcf", "glb-anim", "anim-svg", "sprites", "spine", "collision", "godot2d", "unity2d", "usda", "pipe", "mp4", "webm",
+  "mov", "exr", "sprite-stack", "video-kit",
 ];
 const MIN_EACH_WAY = 3; // trigger tests: at least this many queries that should, and should not, load the skill
 

@@ -19,19 +19,24 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 
 | The user wants | Tools, in order | Output (in `~/Zolid/<project>/exports/`) |
 |---|---|---|
-| A part to 3D print | `build` (`units("mm")`, `z0=0`) → `print {action:"check"}` → `print {action:"orient", apply:true}` if asked | `export {format:"3mf", print:true, printer, material}`: a print-ready 3MF |
+| A part to 3D print | `build` (`units("mm")`, `z0=0`) → `print {action:"check"}` → `print {action:"orient", apply:true}` if asked; `print {action:"split", printer}` if bigger than the bed | `export {format:"3mf", print:true, printer, material}`: a print-ready 3MF |
+| An enclosure, motor bracket or game prop | `build` with `template("enclosure"\|"bracket"\|"prop", …)` (`help {topic:"templates"}`) → `print {action:"check"}` | as a print, or a game asset |
 | A model from pictures | `import {file, ref:"front"}` (one per view) → `build` → `look` (read `Reference match`) | any format below |
+| A model from an AI-made mesh | `import {file, clean:true}`: overlapping or open meshes become one solid (detail under 1/192 of the longest side is lost; textures dropped) | any format below |
 | A product shot | `build` → `look {render:"good"}` (`scene` for sky, lights) | the PNG render; `export {format:"exr"}` for compositing |
-| A video or promo | `build` (+ `# --- rig` clip, or a turntable) → `export {format:"mp4"}` (`webm`/`mov` keep transparency) | MP4; watch it before you say done |
-| A 3D game asset | `build` (or `world` for rocks, kits, towns) → `look {style:"wireframe"}` | `export {preset:"game", target:"godot"\|"unity"\|"unreal"}`: GLB with LODs and collision hulls |
+| A video or promo | `build` (+ `# --- rig` clip, or a turntable) → `export {format:"mp4"}` (`webm`/`mov` keep transparency); `help {topic:"video"}` | MP4; watch it before you say done |
+| A video or web page made in code | `build` (+ rig) → `export {format:"video-kit"}` → edit `kit.js` → `node render.mjs` | zip: GLB, studio look, shots and paths, three.js page, frame renderer |
+| A 3D game asset | `build` (or `world` for rocks, kits, towns) → `look {style:"wireframe"}`; `projects {action:"game", name:"<folder>"}` keeps a Godot, Unity or Blender folder updated on every change (reload plugins included) | `export {preset:"game", target:"godot"\|"unity"\|"unreal"}`: GLB with LODs and collision hulls |
 | A 2D game sprite stack | `build` (chunky shapes read best) → `export {format:"sprite-stack"}` | PNG strip of Z-slices + JSON manifest |
-| A moving 3D mechanism or character | `build` with `# --- rig` (`help {topic:"rig"}`), `lint(swept_collision=true)` | `glb-anim`, or `mp4` to show it |
+| A moving 3D mechanism | `build` with `# --- rig` (`help {topic:"rig"}`), `lint(swept_collision=true)` | `glb-anim`, or `mp4` to show it |
+| A 3D character or creature | `build` with `# --- character` (`help {topic:"character"}`): bones, `kit(…)` parts, `thickness(…)` knobs | `glb-anim`; `preset:"game"` |
 | A robot | `build` + `# --- rig` | `export {preset:"robot"}`: URDF + MJCF + meshes |
 | A 2D character | `import {file, as:"art"}` (SVG) → rig stage (`help {topic:"rig2d"}`) | `sprites`, `anim-svg` or `spine` |
 | Laser or CNC parts | `build` (or `import` a DXF/SVG) → `print {process:"cnc"}` for milled parts | `dxf`/`svg`/`pdf` outlines; `drawing-pdf` with dimensions |
-| A CAD hand-off | `build` → `look {part}` (measures holes, walls) | `step` (mesh), `step-exact` (Pro), `drawing-pdf` |
+| A CAD hand-off | `build` → `look {part}` (measures holes, walls) | `step` (mesh), `step-exact` (Pro; keeps true curves, below), `drawing-pdf` |
 | AR on a phone | `build` | `export {preset:"ar"}`: USDZ |
 | Film or VFX | `build` (+ rig) | `export {format:"usda"}` |
+| A link to show it | `projects {action:"share"}` | a page with Play: balls, a light, clips, dragging jointed parts |
 
 ## Build in small steps
 
@@ -40,18 +45,23 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 - **Name every part.** Every top-level mesh variable becomes a visible part; give helpers and cutters a leading `_` (`_hole = cyl(...)`). Separate parts (`lid`, `body`) keep multi-colour prints and per-part exports possible.
 - `at=` is a primitive's centre; `z0=` puts its base at that height. Stand printed parts on the bed (`z0=0`).
 - A failed build changes nothing: read the error and fix the code. `history {action:"undo"}` removes a step; `history {action:"checkpoint"}` before a risky change, `rollback` to return; `history {action:"edit", tag:"2", code}` rewrites an earlier step and replays the rest.
-- Rocks, buildings and towns: use the `world` tool instead of modelling them.
+- Don't model what Zolid has: `use("std")` for screws, nuts, inserts and bearings (`help {topic:"std"}`); `template(…)` (above); saved parts through `projects {action:"parts"}` (`help {topic:"parts"}`); rocks, buildings and towns with the `world` tool.
+- Lettering: `text3d` / `text_arc` on flat faces; on a curved part (mug, bottle, ball, inside a ring) `mug = mug | text_on("TEXT", at=(x, y, z), size=, depth=, mode="emboss"|"deboss")`.
+- Bending: `deform("curve", path=bezier([...]))` lays a part along a path.
+- Sculpts: surface detail with `detail("skin"|"scales"|"rock")` (`help {topic:"sculpt"}`).
 
 ## Materials and colour
 
 - Use the material library by name: `help {query:"oak"}` (or `"brushed metal"`) gives ids for `mat("…")`, with the filament each prints with. `help {topic:"materials"}` covers paint and multi-colour printing.
 - `color(r, g, b)` per part for simple colours; each coloured part maps to a filament slot in a print-ready 3MF.
+- A procedural surface that stays with the model: `mat("ceramic", shader="<formula>")`, checked at build, kept in the GLB and drawn by renders; `look {scene:{surfaces}}` overrides it for one render.
 
 ## Reference pictures
 
 1. `import {file:"/abs/path/front.png", ref:"front"}` (also `back`, `left`, `right`, `top`, `bottom`): a square-on picture on a plain background, one subject. Not a step; the model is unchanged.
 2. Build the overall block at the size you know; pictures carry proportions, not millimetres.
 3. `look` scores the model against each picture (`Reference match 91% (lowest 84%)`) and says where material is missing or extra. Compare against the outline hull's score, not 100%; disagreement lines cap it. Fix the biggest differences, look again.
+4. Sculpts and characters report the match after every build. On a character, turn `thickness("upper_arm", 1.3)` knobs instead of rewriting bones (differences name the nearby bones); near the end of the loop read the plain IoU line too.
 
 ## Look
 
@@ -62,19 +72,22 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 
 - `print {action:"check", printer:"a1 mini", material:"PETG"}` runs nine printability checks and says what to fix, with positions.
 - `print {action:"orient"}` recommends a better pose; `apply:true` makes it one undoable step.
+- Bigger than the bed: `print {action:"split", printer}` cuts it into pieces that fit, with dowel pins and lettered seams, as one undoable step (Pipe's `section(part, z, outline=true)` gives a cut's loops).
 - Write the slicer file with `export {format:"3mf", print:true, printer, material}`.
 - Threads: see help; at least a 3 mm pitch for a 1 mm deep thread on a 0.4 mm nozzle; a socket is the same thread plus the fit, a whole number of pitches away.
 
 ## Motion
 
 - A `# --- rig` section in `build` code adds joints and clips (`help {topic:"rig"}`). Add `lint(swept_collision=true)` to a clip; the summary lists collisions and motion problems.
+- 3D characters (`help {topic:"character"}`): a `# --- character` section makes a sculpted body skinned to a bone list, walking. Creature parts go on bones with `kit("<kit>", bone=, size=, color=)` lines (heads, horns, hands, paws, tails, wings); a character's sculpt ends on `clay = body`.
 - 2D characters (`help {topic:"rig2d"}`): `import {file, as:"art"}` keeps an SVG with the project; a rig stage loads it with `load_svg("hero.svg")` and its shape ids are the parts. The SVG is text (`~/Zolid/<project>/assets/hero.svg`): edit it yourself for small changes (recolour a part's fill, nudge or redraw a path, rename ids to match the rig); ask the image model again for a new pose, style or character; suggest a vector editor for detailed drawing. Keep the part ids the rig names stable. Write the edited SVG to a file with the same name somewhere else (not over the kept copy) and import it again with `as:"art"`: the same name replaces the kept art and rebuilds the rig (no new step; if the rig fails with it, nothing changes).
 - 2D characters drawn with AI, on the user's own Gemini key (`help {topic:"picture-ai"}`; about $0.10 each, billed by Google: say the cost first). `import {project:"pip", imagine:{recipe:"character", name:"pip", prompt:"a fox knight with a red cape"}}` draws the character on Zolid's template (fixed part ids) and builds its standard rig in one call: walk and idle. One character per project; for a cast, make each one in its own project with `images:["<the first one's PNG>"]` so they share a style. Then, in its project, `import {imagine:{recipe:"variant", name:"angry", prompt:"an angry face", parts:"face"}}` adds an expression as the clip `angry` (leave `parts` out for an outfit). Look at the frames the result shows. No key saved: the tool answers with the one command for the user to run in their own terminal; never ask them to paste a key into the chat.
 
 ## Export
 
-- `export {format}`: `stl`, `3mf`, `glb`, `obj`, `step` (mesh), `step-exact` (Pro), `dxf`/`svg`/`pdf` outlines, `drawing`/`drawing-pdf`, `urdf`/`mjcf`/`glb-anim` for a rig, `mp4` video, `pipe`. Or `preset`: `game` (`target` unity/unreal/godot), `ar`, `robot`. Files go to `~/Zolid/<project>/exports/`.
+- `export {format}`: `stl`, `3mf`, `glb`, `obj`, `step` (mesh), `step-exact` (Pro), `dxf`/`svg`/`pdf` outlines, `drawing`/`drawing-pdf`, `urdf`/`mjcf`/`glb-anim` for a rig, `mp4`/`webm`/`mov` video, `video-kit`, `usda`, `exr`, `sprite-stack`, `pipe`. Or `preset`: `game` (`target` unity/unreal/godot), `ar`, `robot`. Files go to `~/Zolid/<project>/exports/`; `help {topic:"export"}` has every option.
 - Without `part`, every part is in the file.
+- Exact STEP keeps true curves: `circle`/`rect`/`slot`/`bezier`/`nurbs` outlines and `text3d`/`text_arc` lettering. Sculpts, imports, freeform edits, `loft`, `sweep` and `thread` are not exact yet: the error names the step; offer `step` (mesh).
 
 ## Before you say it's done
 
