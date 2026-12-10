@@ -87,7 +87,7 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 
 - `export {format}`: `stl`, `3mf`, `glb`, `obj`, `step` (mesh), `step-exact` (Pro), `dxf`/`svg`/`pdf` outlines, `drawing`/`drawing-pdf`, `urdf`/`mjcf`/`glb-anim` for a rig, `mp4`/`webm`/`mov` video, `video-kit`, `usda`, `exr`, `sprite-stack`, `pipe`. Or `preset`: `game` (`target` unity/unreal/godot), `ar`, `robot`. Files go to `~/Zolid/<project>/exports/`; `help {topic:"export"}` has every option.
 - Without `part`, every part is in the file.
-- Exact STEP keeps true curves: `circle`/`rect`/`slot`/`bezier`/`nurbs` outlines and `text3d`/`text_arc` lettering. Sculpts, imports, freeform edits, `loft`, `sweep` and `thread` are not exact yet: the error names the step; offer `step` (mesh).
+- Exact STEP keeps true curves: `circle`/`rect`/`slot`/`bezier`/`nurbs` outlines and `text3d`/`text_arc` lettering; `loft`, `sweep` (on the true spline along a `bezier`/`nurbs` path) and `thread` (a true helix) are exact too. Sculpts, imports, freeform edits and hollow lofts (`thickness=`) are not exact: the error names the step; offer `step` (mesh).
 
 ## Before you say it's done
 
