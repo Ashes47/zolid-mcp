@@ -38,7 +38,7 @@ Use only the stages the goal needs. Every route starts with `build` steps and en
 | A robot | `build` + `# --- rig` | `export {preset:"robot"}`: URDF + MJCF + meshes |
 | A 2D character | `import {file, as:"art"}` (SVG) → rig stage (`help {topic:"rig2d"}`) | `sprites`, `anim-svg` or `spine` |
 | Laser or CNC parts | `build` (or `import` a DXF/SVG) → `print {process:"cnc"}` for milled parts | `dxf`/`svg`/`pdf` outlines; `drawing-pdf` with dimensions |
-| A CAD hand-off | `build` → `look {part}` (measures holes, walls) | `step` (mesh), `step-exact` (Pro; keeps true curves, below), `drawing-pdf` |
+| A CAD hand-off | `build` → `look {part}` (measures holes with their arc: a teardrop or D-hole is a bore of 270° or more; walls) | `step` (mesh), `step-exact` (Pro; keeps true curves, below), `drawing-pdf` |
 | AR on a phone | `build` | `export {preset:"ar"}`: USDZ |
 | Film or VFX | `build` (+ rig) | `export {format:"usda"}` |
 | A link to show it | `projects {action:"share"}` | a page with Play (balls, up to 3 lights all the way round, a dark/light/white background, clips, dragging jointed parts); a public page also gives an embed snippet (`?mark=0` drops the watermark on Pro/Teams) |
