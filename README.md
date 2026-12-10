@@ -16,6 +16,8 @@ Real 3D for the web, games, printing and robots.
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/ashes47/zolid-mcp)
 [![Zolid on Glama](https://glama.ai/mcp/servers/Ashes47/zolid-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Ashes47/zolid-mcp)
 
+<a href="https://mcprush.com/zolid/zolid-mcp"><img width="304" height="160" src="https://mcprush.com/badge/zolid-mcp/card.svg" alt="Zolid MCP server on mcprush" loading="lazy"></a>
+
 [Website](https://zolid.dev) · [Docs](https://zolid.dev/docs) · [Gallery](https://zolid.dev/gallery) · [Studio](https://zolid.dev/app)
 
 <a href="https://zolid.dev">
