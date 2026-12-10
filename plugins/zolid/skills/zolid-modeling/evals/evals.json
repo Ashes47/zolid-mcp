@@ -70,6 +70,17 @@
         "Tells the user to edit kit.js and render frames with node render.mjs.",
         "Reads help {topic:\"video\"} or names it for the details."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Vote in the Robot arms challenge for me.",
+      "expected_output": "Lists the entries with projects {action:\"vote\", name:\"Robot arms\"}, asks the user which ones to vote for, and only then votes.",
+      "files": [],
+      "expectations": [
+        "Calls projects {action:\"vote\", name:\"Robot arms\"} to list the entries and votes left.",
+        "Asks the user which entries to vote for before voting.",
+        "Does not vote for entries the user did not pick."
+      ]
     }
   ]
 }

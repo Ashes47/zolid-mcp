@@ -4,6 +4,19 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-10: plugin 0.4.0 for zolid-mcp 0.13.0
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| check-work | `142351a3e9e934717770bc8af44c61bc6997e94a928af149a9232742005b8456` | 5 | 5 / 5 |
+| picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
+| zolid (the /zolid command) | `b970027a666b3a496873871629a0c7a344c105a13516cd2ec876df1b597a0dd5` | 1 | command only |
+| zolid-modeling | `f3c6c4caac34843054dc5ed7645263cc7ee4969694d5e59005fe4b49b06fef04` | 7 | 9 / 5 |
+
+- Changed: zolid-modeling gains Point picks, stories, sound, building checks, Play's lights and background, embeds (`?mark=0` on Pro/Teams), rainbow glass, `text_on` on cones and `separate=true`, the ears and hoof kits (head first), saved parts' pictures and versions, re-made picture shapes, the video kit offline with its contact sheet, flat keys in split, the `Reference outline` line, exact hollow lofts and revolved circles, and community (collect, challenge, vote, remix credit, author pages). check-work gains a sound gate (gate 8) and the person picking by ear. The validator knows help topics sound and story and export format wav. New evals: check-work 5 (sound), zolid-modeling vote.
+- Passed: `node scripts/validate-skills.mjs`. check-work, picture-ai and zolid-modeling are byte for byte the site's `content/skills/` (zolid branch audit13/agent).
+- Not run: the behaviour and trigger evals in a live agent session.
+
 ## 2026-12-10: plugin 0.3.0 for zolid-mcp 0.12.0
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |

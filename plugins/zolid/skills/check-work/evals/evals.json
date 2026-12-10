@@ -46,6 +46,17 @@
         "Compares it with the outline hull's score rather than 100%.",
         "Fixes or names big missing or extra areas before saying done."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "I added music to my gear box turntable video. Is it ready to post?",
+      "expected_output": "Runs look {view:\"sound\"}, fixes measured problems (loudness off target, peaks over -1.5 dBTP, a cut-off ending), offers 2 or 3 versions for taste and never claims it sounds good.",
+      "files": [],
+      "expectations": [
+        "Runs look {view:\"sound\"} or reads the sound check of the exported video.",
+        "Fixes or names loudness off target, a true peak over -1.5 dBTP or a cut-off ending.",
+        "Lets the user judge taste by ear (offers versions) and does not claim it sounds good."
+      ]
     }
   ]
 }
