@@ -1,0 +1,13 @@
+{
+  "skill_name": "picture-ai",
+  "evals": [
+    { "query": "Draw three concept sketches of a lamp with Zolid's picture AI.", "should_trigger": true },
+    { "query": "Make a front, side and top view sheet from this photo of my mug so you can model it.", "should_trigger": true },
+    { "query": "Zolid says no Gemini key is saved. What do I do?", "should_trigger": true },
+    { "query": "Upscale this reference picture to 8K in Zolid.", "should_trigger": true },
+    { "query": "Model a phone stand 80 mm wide.", "should_trigger": false },
+    { "query": "Resize this JPEG to 800 pixels wide.", "should_trigger": false },
+    { "query": "How much does the Gemini API cost per token for text?", "should_trigger": false },
+    { "query": "Export the chair as STL.", "should_trigger": false }
+  ]
+}

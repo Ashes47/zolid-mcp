@@ -13,6 +13,26 @@ Zolid is a local 3D studio driven through ten MCP tools: `help`, `build`, `impor
 - `build {project:"Phone stand", code}` switches to or creates a project. Show the user the `Watch live` link from the first result.
 - Get real dimensions and the purpose. Set `units("mm")` for anything physical.
 
+## Pick the route: goal → tools → output
+
+Use only the stages the goal needs. Every route starts with `build` steps and ends with the `check-work` skill.
+
+| The user wants | Tools, in order | Output (in `~/Zolid/<project>/exports/`) |
+|---|---|---|
+| A part to 3D print | `build` (`units("mm")`, `z0=0`) → `print {action:"check"}` → `print {action:"orient", apply:true}` if asked | `export {format:"3mf", print:true, printer, material}`: a print-ready 3MF |
+| A model from pictures | `import {file, ref:"front"}` (one per view) → `build` → `look` (read `Reference match`) | any format below |
+| A product shot | `build` → `look {render:"good"}` (`scene` for sky, lights) | the PNG render; `export {format:"exr"}` for compositing |
+| A video or promo | `build` (+ `# --- rig` clip, or a turntable) → `export {format:"mp4"}` (`webm`/`mov` keep transparency) | MP4; watch it before you say done |
+| A 3D game asset | `build` (or `world` for rocks, kits, towns) → `look {style:"wireframe"}` | `export {preset:"game", target:"godot"\|"unity"\|"unreal"}`: GLB with LODs and collision hulls |
+| A 2D game sprite stack | `build` (chunky shapes read best) → `export {format:"sprite-stack"}` | PNG strip of Z-slices + JSON manifest |
+| A moving 3D mechanism or character | `build` with `# --- rig` (`help {topic:"rig"}`), `lint(swept_collision=true)` | `glb-anim`, or `mp4` to show it |
+| A robot | `build` + `# --- rig` | `export {preset:"robot"}`: URDF + MJCF + meshes |
+| A 2D character | `import {file, as:"art"}` (SVG) → rig stage (`help {topic:"rig2d"}`) | `sprites`, `anim-svg` or `spine` |
+| Laser or CNC parts | `build` (or `import` a DXF/SVG) → `print {process:"cnc"}` for milled parts | `dxf`/`svg`/`pdf` outlines; `drawing-pdf` with dimensions |
+| A CAD hand-off | `build` → `look {part}` (measures holes, walls) | `step` (mesh), `step-exact` (Pro), `drawing-pdf` |
+| AR on a phone | `build` | `export {preset:"ar"}`: USDZ |
+| Film or VFX | `build` (+ rig) | `export {format:"usda"}` |
+
 ## Build in small steps
 
 - One meaningful step per `build`: "base", "holes", "lid". Names persist between steps, so later steps reuse earlier numbers and parts.

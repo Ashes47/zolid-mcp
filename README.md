@@ -44,6 +44,14 @@ Or **install as a Claude Code plugin**, in a Claude Code session:
 
 The plugin adds the same server, plus `/zolid` (your projects and the live view) and two skills: modeling well with Zolid, and checking the work (views, reference score, print check, rig collisions) before saying it's done.
 
+**Just the skills, for any agent** (Claude Code, Cursor, Codex and others that read agent skills), next to the MCP server above:
+
+```sh
+npx skills add zolid.dev
+```
+
+The skills are also served raw at `https://zolid.dev/.well-known/agent-skills/<name>/SKILL.md` (index: `/.well-known/agent-skills/index.json`). Each skill has behaviour and trigger tests in its `evals/` folder; `node scripts/validate-skills.mjs` checks them (see `plugins/zolid/skills/VALIDATION.md`).
+
 Then ask: *"Make me a low-poly treasure chest with a lid that opens."* Your agent shows a **Watch live** link; open it and watch it build.
 
 <details>

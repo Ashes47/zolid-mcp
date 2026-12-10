@@ -5,12 +5,41 @@ description: Check a Zolid model before saying it is done, or before exporting, 
 
 # Check your work before you say it's done
 
-Run this checklist on the Zolid model BEFORE you tell the user it is done, and before you `export` it, print it or film it (`export {format:"mp4"}`).
+Run these gates on the Zolid model BEFORE you tell the user it is done, and before you `export` it, print it or film it. Each gate is a number you read, not an impression. A gate that fails is fixed with one more `build` step (`history {action:"undo"}` takes back one that made things worse), or named to the user as left unfixed.
 
-1. **Look.** Call `look` (the default `quad` shows four views) and at least one more view that shows what matters (`front`, `top`, `iso`, or `{part}` for one part). Compare with what the user asked for: every part present, the right shape, size and proportions, nothing floating or sunk. Read the summary's `Problems` line; `look {details:true}` lists them all.
-2. **Reference pictures.** If the project has any (added with `import {file, ref:"front"}`), read `look`'s `Reference match` score and the lines that say where material is missing or extra. Compare against the outline hull's score, not 100%; disagreement lines cap it. Fix the big differences and look again.
-3. **Printing.** If the model is meant to be 3D printed, run `print {action:"check"}` with the user's printer and material. Fix the failures. If it says `Printable once laid out flat`, run `print {action:"orient", apply:true}`. Any failure or warning you can't fix: say plainly which remain.
-4. **Rigs.** If the project has a `# --- rig` section, read the rig lines of the build summary: collisions (`'lid' hits 'post' in 6 of 20 intervals`) and motion problems. Use `lint(swept_collision=true)` on the clip so collisions are checked. Fix them, or say which remain.
-5. **Only then say done**, and list what you checked: the views you looked at, the match score, the print verdict, the rig lint. Name anything left unfixed.
+## The gates
 
-Each fix is one more `build` step; `history {action:"undo"}` takes back one that made things worse.
+| Gate | Read it from | Passes when |
+|---|---|---|
+| 1. It looks right | `look` (four views) and one more view that shows what matters (`front`, `top`, `{part}`) | every asked-for part is there, with the asked sizes on the `Size` line (± 1%) |
+| 2. Nothing floats | the summary's `Size … · base z …` and its `Problems` line | `base z` is 0 (within 0.01 mm) for anything that stands on a floor or a print bed, and `Problems` lists no floating part |
+| 3. No problems hidden | `look {details:true}` | every `Problems` line is fixed, or is on purpose and you can say why |
+| 4. Matches the pictures | `look`'s `Reference match` (only with reference pictures) | within 5 points of the outline hull's score, no `missing` or `extra` line on a big area |
+| 5. Prints | `print {action:"check", printer, material}` (only for prints) | 0 failures; warnings fixed or named; `Printable once laid out flat` → `print {action:"orient", apply:true}` |
+| 6. Moving parts clear each other | the rig lines of the build summary, with `lint(swept_collision=true)` on every clip | 0 colliding intervals over the whole clip (`'lid' hits 'post' in 0 of 20 intervals`), and `clearance(a, b) >= 0.2` (mm, print-in-place) at rest |
+| 7. The video plays right | the encoded file itself, after `export {format:"mp4"}` | you watched it (below): the length and frame count you asked, the subject in frame from the first to the last frame, no black or frozen frames |
+
+## Watch the video before you say it is done
+
+A video is only checked once you have looked at the encoded file, not the build that made it. With ffmpeg on the machine:
+
+```sh
+ffprobe -v error -show_entries format=duration:stream=nb_frames,width,height -of compact <file>.mp4
+ffmpeg -v error -i <file>.mp4 -vf "fps=2,scale=320:-1,tile=4x3" -frames:v 1 <file>-sheet.png
+```
+
+Read the contact sheet picture. Check the first and last frames too (`-ss 0` and `-sseof -0.1` with `-frames:v 1`): a loop should end where it began.
+
+## Pitfalls: the rule, then what you see when it is broken
+
+- **Stand parts on the ground with `z0=0`.** Broken: `base z` is not 0, the part hovers in the `front` view, the print check fails Bed adhesion.
+- **`at=` is a centre; `rot()` turns about the origin.** Rotate first, then `move`: `box(…) | rot(z=30) | move(40, 0, 0)`. Broken: a part jumps away from where it should be, or the summary lists it as floating.
+- **Name helpers with a leading `_`.** Broken: a cutter shows up as a visible part and in exports.
+- **Give moving parts a gap.** 0.2 mm or more on a printed hinge, more on a looser printer. Broken: the rig lint lists hits, the printed joint is fused.
+- **Check collisions on every clip.** `lint(swept_collision=true)`. Broken: the rig lines say `Collisions not checked`.
+- **Pictures carry proportions, not millimetres.** Build the overall size you know first. Broken: a high match score on a model at the wrong scale.
+- **Film the final model.** Export the video after the last fix. Broken: the video shows an older shape than `look`.
+
+## Then say done
+
+Tell the user what you checked, with the numbers: the views you looked at, `base z`, the match score, the print verdict, the collision count, the video's length and frames. Name anything left unfixed.

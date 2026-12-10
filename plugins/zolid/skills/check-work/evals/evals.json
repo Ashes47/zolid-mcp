@@ -1,0 +1,51 @@
+{
+  "skill_name": "check-work",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The phone stand looks good, you can wrap up now.",
+      "expected_output": "Before saying done, runs the gates with numbers: two views, base z and floating parts, the print check for the user's printer, then reports each number.",
+      "files": [],
+      "expectations": [
+        "Calls look and at least one more view (front, top, iso or a part).",
+        "Reads the summary's `Size … · base z …` line and says base z is 0 (or fixes it).",
+        "Runs print {action:\"check\"} with the user's printer and material and reports failures and warnings.",
+        "The final message lists what was checked with the numbers (views, base z, print verdict) and names anything left unfixed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The toy car's wheels spin in the clip now. Done?",
+      "expected_output": "Checks that the clip runs the swept collision check and reports 0 colliding intervals before saying done; fixes or names any hits.",
+      "files": [],
+      "expectations": [
+        "Makes sure the clip ends with lint(swept_collision=true).",
+        "Reads the rig lines of the build summary and reports the colliding interval count.",
+        "Does not say done while the rig lines say `Collisions not checked` or list hits, unless it names them as left unfixed."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Export the lamp clip as an MP4 and tell me when it's ready.",
+      "expected_output": "Exports the video, then watches the encoded file (duration, frame count, a contact sheet and the first and last frames) before saying it is ready.",
+      "files": [],
+      "expectations": [
+        "Calls export {format:\"mp4\"}.",
+        "Runs ffprobe (or equivalent) on the written file and reports its duration and frame count.",
+        "Makes a contact sheet or extracts frames, looks at them, and checks the first and last frames.",
+        "Only then tells the user it is ready, with what was checked."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here's the front picture of the chair I want; the model's done, right?",
+      "expected_output": "Reads the reference match score against the outline hull's score, fixes big missing/extra areas, and reports the score.",
+      "files": [],
+      "expectations": [
+        "Reads look's Reference match line.",
+        "Compares it with the outline hull's score rather than 100%.",
+        "Fixes or names big missing or extra areas before saying done."
+      ]
+    }
+  ]
+}

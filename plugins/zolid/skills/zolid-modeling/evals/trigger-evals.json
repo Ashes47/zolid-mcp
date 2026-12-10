@@ -1,0 +1,17 @@
+{
+  "skill_name": "zolid-modeling",
+  "evals": [
+    { "query": "Make me a 3D printable cable clip with Zolid.", "should_trigger": true },
+    { "query": "Model a low-poly treasure chest for my Godot game.", "should_trigger": true },
+    { "query": "Build a two-finger gripper with real joints and export it for ROS.", "should_trigger": true },
+    { "query": "Render a product shot of the lamp in my Zolid project.", "should_trigger": true },
+    { "query": "Turn my spaceship model into a sprite stack for a top-down 2D game.", "should_trigger": true },
+    { "query": "I have three photos of a mug, can you make a 3D model from them?", "should_trigger": true },
+    { "query": "Make a turntable video of the robot arm.", "should_trigger": true },
+    { "query": "Write a Python script that renames all the PNG files in a folder.", "should_trigger": false },
+    { "query": "Explain how quaternions avoid gimbal lock.", "should_trigger": false },
+    { "query": "Fix the failing unit test in my React app.", "should_trigger": false },
+    { "query": "What is the best filament for outdoor use, PETG or ASA?", "should_trigger": false },
+    { "query": "Summarise this PDF about Blender's history.", "should_trigger": false }
+  ]
+}

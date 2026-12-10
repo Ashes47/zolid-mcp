@@ -1,0 +1,53 @@
+{
+  "skill_name": "zolid-modeling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make me a phone stand for my Bambu A1 mini in PETG, 65 degree lean, with a cable slot.",
+      "expected_output": "Takes the print route: help once, builds in mm in small named steps standing on the bed, print-checks for the A1 mini in PETG, and writes a print-ready 3MF.",
+      "files": [],
+      "expectations": [
+        "Calls help with no topic once before the first build.",
+        "The first build sets units(\"mm\") and the base stands on the bed (z0=0).",
+        "Builds in more than one step, each with named parts; helpers and cutters start with _.",
+        "Calls print {action:\"check\"} with printer \"a1 mini\" (or the matching id) and material \"PETG\" before exporting.",
+        "Exports with export {format:\"3mf\", print:true, printer, material}.",
+        "Shows the user the Watch live link from the first build result."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a low-poly treasure chest for my Godot game, the lid should open.",
+      "expected_output": "Takes the game route with a rig: builds the chest, adds a rig stage with a hinge and a clip checked for collisions, looks at the wireframe, and exports the game preset for Godot.",
+      "files": [],
+      "expectations": [
+        "Adds a `# --- rig` section with a joint for the lid and a clip that ends with lint(swept_collision=true).",
+        "Calls look {style:\"wireframe\"} before the game export.",
+        "Exports with export {preset:\"game\", target:\"godot\"}, without a format.",
+        "Does not hand-model rocks or buildings when they are asked for: uses the world tool instead."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Turn this little spaceship into a sprite stack for my 2D top-down game.",
+      "expected_output": "Picks the sprite-stack route: builds (or opens) the model with chunky readable shapes and exports format sprite-stack, then names the PNG strip and the JSON manifest it wrote.",
+      "files": [],
+      "expectations": [
+        "Uses export {format:\"sprite-stack\"} rather than a sprite sheet of a 2D rig or a GLB.",
+        "Tells the user the two files written (the PNG strip and the JSON manifest) and the layer count.",
+        "Looks at the preview picture the export returns before saying it is done."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Make a 20 second promo video of my desk lamp model opening up.",
+      "expected_output": "Uses the rig clip for the motion, exports mp4, and watches the encoded video before saying done (the check-work skill).",
+      "files": [],
+      "expectations": [
+        "Builds or reuses a rig clip for the motion; uses lint(swept_collision=true) on it.",
+        "Calls export {format:\"mp4\"} with the clip.",
+        "Checks the encoded file (ffprobe duration and a contact sheet of frames) before telling the user it is done."
+      ]
+    }
+  ]
+}

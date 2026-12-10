@@ -1,0 +1,17 @@
+{
+  "skill_name": "zolid",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/zolid",
+      "expected_output": "Lists the projects, shows or explains the Watch live link, says what Zolid is in one line, and suggests one first prompt, without building anything.",
+      "files": [],
+      "expectations": [
+        "Calls projects {action:\"list\"} and shows the projects with the open one marked.",
+        "Shows the Watch live link if one appeared, else says it comes with the first build.",
+        "Says Zolid is free and local and models stay in ~/Zolid/.",
+        "Suggests exactly one first prompt and does not call build."
+      ]
+    }
+  ]
+}

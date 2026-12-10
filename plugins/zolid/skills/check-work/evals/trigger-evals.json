@@ -1,0 +1,15 @@
+{
+  "skill_name": "check-work",
+  "evals": [
+    { "query": "Is the Zolid bracket finished? Then export it.", "should_trigger": true },
+    { "query": "Looks good, wrap up the gearbox model.", "should_trigger": true },
+    { "query": "Export the hinge box as a print-ready 3MF for my Prusa MK4.", "should_trigger": true },
+    { "query": "Film the robot arm clip as an MP4 and tell me when it's done.", "should_trigger": true },
+    { "query": "Check the model before I print it.", "should_trigger": true },
+    { "query": "Review my pull request for security issues.", "should_trigger": false },
+    { "query": "Check the spelling of this email.", "should_trigger": false },
+    { "query": "Is my Docker container healthy?", "should_trigger": false },
+    { "query": "Start a new Zolid project called Vase.", "should_trigger": false },
+    { "query": "What does the Pipe function extrude2d do?", "should_trigger": false }
+  ]
+}
