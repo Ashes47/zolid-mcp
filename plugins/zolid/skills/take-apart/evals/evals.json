@@ -4,40 +4,43 @@
     {
       "id": 1,
       "prompt": "Explain how a 4-stroke single-cylinder engine works and let me take it apart.",
-      "expected_output": "Names a real engine and its bore and stroke, builds it as named parts with a cutaway casing, one accent colour on the working parts and take-apart sliders, rigs a run clip over two crank turns and an explode clip, checks it, gives the share link before importing stills, builds a captioned story with real numbers from Zolid, and explains the four strokes; no clip videos, since none was asked for.",
+      "expected_output": "Picks a real kind of engine with a generic title (no brand), builds it in Zolid as named parts with a cutaway and one accent colour, rigs a run clip of two crank turns and an explode clip (0 collisions), adds a firing sound, collects sizes, ratios, joint values and masses from Zolid, exports the animated GLB and the sound kit, fills the template's machine.json and serves the explainer page, checks it at 1440 and 390 wide, and explains the four strokes with the numbers. No video, since none was asked for.",
       "files": [],
       "expectations": [
-        "Names one real engine and uses its real bore and stroke in units(\"mm\"), with the project named from the first build.",
-        "Builds at least 6 named parts (piston, connecting rod, crankshaft, valves, cylinder, head) with a cut-away casing and one accent colour on the working parts.",
-        "Builds a # --- rig with slider joints for the parts that come off, a run clip covering two crank turns and an explode clip, each with lint(swept_collision=true), and reports 0 colliding intervals.",
-        "Calls look {part} or look {t, clip} and uses the measured numbers in the captions.",
-        "Calls projects {action:\"share\"} before importing any picture, and gives the link.",
-        "Builds a # --- story with one shot per part or stroke, exports it with export {format:\"mp4\"} and checks its frames.",
-        "Does not export clip videos or path-traced videos (none was asked for).",
-        "The reply explains intake, compression, power and exhaust with numbers, gives the Watch live link and lists what was simplified."
+        "Models one real kind of engine with typical real bore and stroke in units(\"mm\"), titled generically (no brand or product name), with the project named on the first build.",
+        "Builds at least 10 named parts (piston, connecting rod, crankshaft, valves, cylinder, head among them) with a cut-away casing and one accent colour on the working parts.",
+        "Builds a # --- rig with a run clip covering two crank turns and an explode clip, each with lint(swept_collision=true), and reports 0 colliding intervals.",
+        "Calls look {part} and reads joint_values, and every number in machine.json matches a Zolid result.",
+        "Calls export {format:\"glb-anim\"} and export {format:\"wav\"} and copies them into the page folder as model.glb and sound/.",
+        "Copies the skill's template (index.html, explainer.js, record.mjs) and writes machine.json with parts, live joints, phases and a tour.",
+        "Serves the folder over http and looks at screenshots at 1440 and 390 wide before saying it works.",
+        "Does not record a video or export a path-traced video (none was asked for).",
+        "The reply explains intake, compression, power and exhaust with numbers, gives the page's serve command and URL, and lists what was simplified.",
+        "Signed out, makes no share link: the page folder is the deliverable."
       ]
     },
     {
       "id": 2,
       "prompt": "How does a mechanical clock escapement work? Show me in 3D, with the tick.",
-      "expected_output": "Builds an escape wheel, pallet fork and pendulum with real teeth and angles, rigs the swing with keys tied to the wheel's steps, adds tick sound effects on rig events, and films a story with the numbers.",
+      "expected_output": "Builds an escape wheel, pallet fork and pendulum with real teeth and angles, rigs the swing with keys tied to the wheel's steps and an event at each tick, adds tick effects in a sound stage, exports the GLB and sound kit, and makes the explainer page with the pendulum angle and wheel angle as live numbers and the tick playing on the rig's events.",
       "files": [],
       "expectations": [
         "Uses a real escapement type (anchor or deadbeat) with a real tooth count.",
         "The rig drives everything from one input (the pendulum swing) with keys or couples, with event(...) at each tick.",
-        "Adds a # --- sound stage whose effect name matches the rig event, and runs look {view:\"sound\"}.",
-        "Gives captions with numbers that come from Zolid's results (teeth, swing angle from joint_values, seconds per tick)."
+        "Adds a # --- sound stage whose effect name matches the rig event, runs look {view:\"sound\"} and exports it with export {format:\"wav\"}.",
+        "machine.json lists the pendulum and escape wheel joints under live, and its numbers (teeth, swing angle, seconds per tick) come from Zolid's results."
       ]
     },
     {
       "id": 3,
       "prompt": "Make an exploded view of a planetary gearbox, parts coming off one after another, as a video.",
-      "expected_output": "Models sun, planets, ring and carrier with meshing teeth, rigs gear couples with the right ratios and a compact explode clip with stagger and order, and exports the clip as a real-time MP4 with an easing camera that moves in, checked frame by frame.",
+      "expected_output": "Models sun, planets, ring and carrier with meshing teeth, rigs gear couples with the right ratios and an explode clip with parts coming off in order, builds the explainer page with a tour that takes it apart, and films the tour with the template's record.mjs in real-time rendering, checking frames of the encoded MP4.",
       "files": [],
       "expectations": [
         "Spaces meshing gears at m*(z1+z2)/2 and reads the Problems line with no tooth overlaps.",
         "Uses explode(stagger=...) with order= naming the outer parts first, or keyed take-apart sliders, kept compact.",
-        "Calls export {format:\"mp4\", clip:\"explode\"} in real time (no render:\"good\") with camera keys that zoom in, and watches the encoded file before saying it is done."
+        "Writes a tour in machine.json that goes from assembled to apart (explode 0 to 1).",
+        "Runs node record.mjs in the page folder (not a path-traced export) and looks at frames of the MP4 before saying it is done."
       ]
     },
     {
@@ -49,6 +52,17 @@
         "Tells the user the photoreal video takes minutes per second of video before starting it.",
         "Calls export {format:\"mp4\", clip, render:\"good\"}.",
         "Checks the encoded video's frames before saying it is ready."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I have a blog post about how a centrifugal pump works. Give me an interactive 3D diagram I can embed in it.",
+      "expected_output": "Builds and rigs the pump (impeller turning, casing cut away, an explode clip), makes the explainer page from the template, and gives an iframe snippet with ?embed for the post, with where to host the folder.",
+      "files": [],
+      "expectations": [
+        "Builds the explainer page from the template with model.glb and machine.json.",
+        "Gives an <iframe> snippet whose src ends in ?embed, and says the folder must be hosted as static files.",
+        "Does not record a video."
       ]
     }
   ]

@@ -6,10 +6,12 @@
     { "query": "Make an exploded view of a pin tumbler lock with each part labelled.", "should_trigger": true },
     { "query": "I want an interactive 3D explainer of how a mechanical watch keeps time.", "should_trigger": true },
     { "query": "Build a cutaway of a centrifugal pump and walk me through the parts.", "should_trigger": true },
+    { "query": "Make an embeddable 3D diagram of how a car differential works for my website.", "should_trigger": true },
     { "query": "Make me a phone stand I can 3D print.", "should_trigger": false },
     { "query": "How does a hash map work in Python?", "should_trigger": false },
     { "query": "Render my coffee mug model on a walnut table.", "should_trigger": false },
     { "query": "Explain how photosynthesis works.", "should_trigger": false },
-    { "query": "Export the robot arm as URDF for ROS.", "should_trigger": false }
+    { "query": "Export the robot arm as URDF for ROS.", "should_trigger": false },
+    { "query": "Write a three.js scene with a spinning cube.", "should_trigger": false }
   ]
 }

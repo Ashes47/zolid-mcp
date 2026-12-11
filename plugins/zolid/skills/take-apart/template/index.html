@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<style>
+:root {
+  --accent: #e8541c;
+  --ink: #17181b;
+  --muted: #77736c;
+  --faint: #a9a49b;
+  --ground: #efebe4;
+  --card: rgba(255, 255, 255, .74);
+  --line: rgba(23, 24, 27, .10);
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+html { background: var(--ground); }
+body.record * { transition: none !important; }
+body {
+  font: 14px/1.45 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(120% 90% at 50% 38%, #faf8f4 0%, var(--ground) 62%, #e6e1d8 100%) fixed;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-feature-settings: "zero" 0; }
+
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tag {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
+  padding: 5px 8px 5px 6px; border-radius: 6px; background: rgba(255,255,255,.86);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px var(--line); pointer-events: auto; cursor: pointer;
+  transition: opacity .25s, background .2s, color .2s;
+}
+.tag b { font-weight: 500; color: var(--faint); }
+.tag.on { background: var(--accent); color: #fff; box-shadow: none; }
+.tag.on b { color: rgba(255,255,255,.7); }
+.tag.dim { opacity: .28; }
+
+.ui { position: fixed; z-index: 2; }
+.card {
+  background: var(--card); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: 14px; box-shadow: 0 1px 1px rgba(0,0,0,.03), 0 8px 28px rgba(60,48,30,.08), 0 0 0 1px var(--line);
+}
+.kicker { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.kicker::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); margin-right: 8px; vertical-align: 0; }
+
+#head { left: 28px; top: 24px; max-width: 520px; pointer-events: none; }
+#head h1 { font-size: 34px; line-height: 1.05; letter-spacing: -.02em; font-weight: 650; margin: 10px 0 8px; }
+#head p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
+
+#controls { right: 28px; top: 24px; display: flex; gap: 8px; }
+.btn {
+  height: 36px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.8); box-shadow: 0 0 0 1px var(--line), 0 2px 8px rgba(60,48,30,.06); font-weight: 550; font-size: 13px;
+}
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--ink); color: #fff; box-shadow: none; }
+.btn.on { background: var(--accent); color: #fff; box-shadow: none; }
+.btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+#live { left: 28px; top: 200px; width: 248px; padding: 14px 16px 6px; }
+.live-row { padding: 10px 0 12px; border-top: 1px solid var(--line); }
+.live-row:first-of-type { border-top: 0; }
+.live-top { display: flex; justify-content: space-between; align-items: baseline; }
+.live-name { font-size: 12px; color: var(--muted); }
+.live-val { font: 500 24px/1 var(--mono); letter-spacing: -.02em; }
+.live-val small { font-size: 12px; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+.spark { display: block; width: 100%; height: 34px; margin-top: 8px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 0 10px; border-top: 1px solid var(--line); }
+.fact .k { font-size: 11.5px; color: var(--muted); }
+.fact .v { font: 500 15px/1.2 var(--mono); }
+.fact .v small { font-size: 11px; color: var(--muted); margin-left: 2px; }
+
+#parts { right: 28px; top: 76px; bottom: 72px; width: 300px; display: flex; flex-direction: column; overflow: hidden; }
+#parts header { padding: 14px 16px 10px; display: flex; justify-content: space-between; align-items: center; }
+#parts header span:last-child { font: 500 11px var(--mono); color: var(--faint); }
+#partlist { overflow-y: auto; padding: 0 8px 10px; scrollbar-width: thin; }
+.group { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 12px 8px 6px; }
+.part { border-radius: 10px; padding: 8px; cursor: pointer; transition: background .15s; }
+.part:hover { background: rgba(23,24,27,.04); }
+.part .row { display: flex; gap: 10px; align-items: baseline; }
+.part .idx { font: 500 11px var(--mono); color: var(--faint); width: 18px; }
+.part .nm { font-weight: 550; flex: 1; }
+.part .hint { font: 400 11.5px var(--mono); color: var(--muted); }
+.part .more { display: none; padding: 6px 0 2px 28px; }
+.part.on { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.part.on .idx, .part.on .nm { color: var(--accent); }
+.part.on .more { display: block; }
+.part .about { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.nums .k { font-size: 11px; color: var(--muted); }
+.nums .v { font: 500 14px/1.2 var(--mono); }
+.nums .v small { font-size: 10.5px; color: var(--muted); margin-left: 2px; }
+
+#dock { left: 50%; transform: translateX(-50%); bottom: 22px; width: min(760px, calc(100vw - 640px)); min-width: 460px; padding: 14px 18px 16px; }
+#say { min-height: 42px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start; }
+#say .phase { font-size: 22px; font-weight: 650; letter-spacing: -.01em; color: var(--accent); white-space: nowrap; line-height: 1.1; }
+#say .text { color: var(--ink); font-size: 14px; line-height: 1.4; max-width: 60ch; }
+#timeline { position: relative; display: flex; gap: 3px; height: 26px; cursor: pointer; user-select: none; }
+.seg { flex: 1; border-radius: 6px; background: rgba(23,24,27,.06); font: 500 10.5px/26px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; }
+.seg.on { background: var(--ink); color: #fff; }
+#head-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.sliderrow { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.sliderrow .lab { font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; height: 24px; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), rgba(23,24,27,.12) var(--p, 0%)); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(23,24,27,.12); }
+input[type=range]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--accent); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--accent), 0 2px 6px rgba(0,0,0,.15); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--accent), 0 2px 6px rgba(0,0,0,.15); }
+
+#foot { right: 28px; bottom: 24px; width: 300px; text-align: right; font: 400 10.5px/1.5 var(--mono); color: var(--faint); letter-spacing: .04em; }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 5; font: 500 12px var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; transition: opacity .5s; }
+.hidden { display: none !important; }
+
+/* Embedded: the model, the timeline and the slider. */
+body.embed #live, body.embed #parts, body.embed #foot, body.embed #head p { display: none; }
+body.embed #head h1 { font-size: 22px; }
+body.embed #dock { width: min(720px, calc(100vw - 32px)); min-width: 0; }
+
+/* Tablets: no left panel. */
+@media (max-width: 1180px) {
+  #live { display: none; }
+  #dock { left: 28px; transform: none; width: calc(100vw - 384px); min-width: 0; }
+}
+/* Phones: the model on top, everything else scrolls under it. */
+@media (max-width: 760px) {
+  body { overflow: auto; height: auto; display: flex; flex-direction: column; }
+  #stage { position: sticky; top: 0; height: 58svh; z-index: 1; flex: none; background: inherit; }
+  .ui { position: static; transform: none !important; width: auto !important; margin: 0 14px 12px; }
+  #dock { order: 1; } #parts { order: 2; } #live { order: 3; } #foot { order: 4; }
+  #head { position: absolute; left: 16px; top: 14px; margin: 0; max-width: 70vw; z-index: 2; }
+  #head h1 { font-size: 22px; margin: 6px 0 0; }
+  #head p { display: none; }
+  #controls { position: absolute; right: 12px; bottom: 12px; top: auto; margin: 0; z-index: 2; }
+  #controls .btn { height: 34px; padding: 0 12px; }
+  #controls .btn span { display: none; }
+  #dock { margin-top: 0; padding: 12px 14px 14px; }
+  #say .phase { font-size: 18px; }
+  #say { flex-direction: column; gap: 4px; }
+  #live { display: block; }
+  #parts { display: flex; max-height: none; }
+  #partlist { overflow: visible; }
+  #foot { display: block; position: static; margin: 4px 16px 24px; text-align: left; }
+  body.embed #live, body.embed #parts { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="labels"><svg></svg></div>
+<div id="head" class="ui">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div>
+
+<div id="controls" class="ui">
+  <button class="btn primary" id="play" title="Play or pause (space)"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button>
+  <button class="btn" id="apart" title="Take it apart (A)"><svg viewBox="0 0 16 16"><path d="M1 1h5v1.6H3.7l2.6 2.6-1.1 1.1-2.6-2.6V6H1zM15 15h-5v-1.6h2.3l-2.6-2.6 1.1-1.1 2.6 2.6V10H15z"/></svg><span>Take apart</span></button>
+  <button class="btn" id="tour" title="A guided tour (T)"><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 1.6a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zM6.5 5v6l4.5-3z"/></svg><span>Tour</span></button>
+  <button class="btn" id="sound" title="Sound on or off"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path id="wave" d="M11 5.5c1.2 1.3 1.2 3.7 0 5M12.8 3.8c2.2 2.3 2.2 6.1 0 8.4" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".25"/></svg><span>Sound</span></button>
+</div>
+</div>
+<div id="loading">Loading the model</div>
+
+<div id="live" class="ui card"><div class="kicker">Live</div><div id="liverows"></div><div class="facts" id="facts"></div></div>
+
+<div id="parts" class="ui card"><header><span class="kicker">Parts</span><span id="count"></span></header><div id="partlist"></div></div>
+
+<div id="dock" class="ui card">
+  <div id="say"><div class="phase" id="phase"></div><div class="text" id="text"></div></div>
+  <div id="timeline"><div id="head-mark"></div></div>
+  <div class="sliderrow"><span class="lab">Assembled</span><input type="range" id="explode" min="0" max="1" step="0.001" value="0" aria-label="Take apart"><span class="lab">Apart</span></div>
+</div>
+
+<div id="foot" class="ui"></div>
+
+<script type="module" src="./explainer.js"></script>
+</body>
+</html>

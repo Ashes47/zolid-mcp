@@ -44,7 +44,7 @@ Or **install as a Claude Code plugin**, in a Claude Code session:
 /plugin install zolid@zolid
 ```
 
-The plugin adds the same server, plus `/zolid` (your projects and the live view) and four skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, picture AI on your own Gemini key, and explaining how a machine works by building it as moving parts you can take apart, with a captioned story of its real numbers. The plugin starts zolid-mcp with `--from=plugin`: the first time it runs on a computer, its anonymous usage counts say once that it came from the plugin (no id).
+The plugin adds the same server, plus `/zolid` (your projects and the live view) and four skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, picture AI on your own Gemini key, and explaining how a machine works by building it as moving parts in Zolid and turning them into a three.js explainer page (labels that follow the parts, live numbers, an explode slider, a camera tour, sound; an embed snippet, or a video of the tour when asked). The plugin starts zolid-mcp with `--from=plugin`: the first time it runs on a computer, its anonymous usage counts say once that it came from the plugin (no id).
 
 **Just the skills, for any agent** (Claude Code, Cursor, Codex and others that read agent skills), next to the MCP server above:
 

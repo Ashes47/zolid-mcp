@@ -4,6 +4,17 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-11: take-apart 2, a three.js explainer page (plugin 0.16)
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| take-apart | `b8273657cd6390a600db133e481f2bae579d056f98666717c21a5a66fbdba4e8` | 5 | 6 / 6 |
+
+- Changed: Zolid makes the content (named parts with a cutaway, a `run` and an `explode` clip, sound, numbers from `look {part}` and `joint_values`, exported as `glb-anim` and `wav`); the agent makes the page from the skill's new `template/` (index.html, explainer.js, record.mjs; three.js 0.187.0 pinned, no build step) and a `machine.json` of the numbers: labels on leader lines that follow the parts, live joint readouts with their curves, a phase timeline, an explode slider, the parts list with highlight, a camera tour, sound on the rig's events, a phone layout and `?embed`. Video only when asked, filmed from the page by `record.mjs`; path-traced Zolid video only for photoreal. No story, no signed-out share links, generic titles (no brand names). Evals: 1 to 3 rewritten for the page, 5 (embed) new; trigger queries 6 / 6.
+- Passed: `node scripts/validate-skills.mjs`. take-apart's SKILL.md is byte for byte the site's `content/skills/take-apart/SKILL.md` (zolid branch feat/016-take-apart-2), with the template served next to it.
+- Run live: eval 1 (a 4-stroke engine) in a fresh `claude -p` session with the plugin and zolid-mcp 0.15.0 signed out, on a draft of this file: about 29 minutes to a 27-part OHV single and a full page (4 live readouts, 4 phases, a 49 s tour, sound), checked at 1440 and 390 wide; the owner judged the quality fine. Its final reply was cut off, so no cost was recorded. A dragonfly run on the final text was stopped at 48 minutes, still clearing collisions in its rig.
+- Not run: evals 2 to 5, and the final text end to end.
+
 ## 2026-12-11: take-apart skill (plugin 0.16)
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
