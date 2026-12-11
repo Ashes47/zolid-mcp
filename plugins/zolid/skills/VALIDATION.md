@@ -4,6 +4,17 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-11: take-apart skill (plugin 0.16)
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| take-apart | `8132a7fc2cb8fda0f164003345a41ebde0c65947b57532855bc11092fb796c47` | 4 | 5 / 5 |
+
+- Added: take-apart explains how a machine works by building it as named parts in Zolid (one real version, real numbers, a cutaway, one accent colour), rigging the cycle and take-apart sliders, `run` and `explode` clips checked for collisions, a share link before any picture is imported, and a captioned story whose numbers come from `look {part}`, the rig and `joint_values`. Clip videos only when asked: real time by default, `render:"good"` for photoreal with a time warning first.
+- Passed: `node scripts/validate-skills.mjs`. take-apart is byte for byte the site's `content/skills/take-apart/SKILL.md` (zolid branch feat/016-take-apart).
+- Run live: eval 1 (a 4-stroke engine) and an escapement prompt close to eval 2, each a fresh `claude -p` session with the plugin and zolid-mcp 0.15.0 signed out, on earlier drafts of this file. Both built named, rigged, collision-free machines with a run clip, a take-apart clip, sound, a share link taken before the imports and a captioned story with Zolid's numbers. What went wrong changed the skill: computed keys must be pasted as literal tuples; dense machines need keyed take-apart sliders rather than `explode()`; projects are named on the first build; path-traced clip videos took 75 minutes, so videos are now opt-in and real time; stills share one look and fill the frame.
+- Not run: the final text in a live session (needs zolid-mcp 0.16's real-time video), and evals 3 and 4.
+
 ## 2026-12-11: plugin 0.6.0 for zolid-mcp 0.15.0
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |

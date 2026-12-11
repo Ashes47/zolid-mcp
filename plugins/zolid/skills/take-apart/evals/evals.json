@@ -1,0 +1,55 @@
+{
+  "skill_name": "take-apart",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Explain how a 4-stroke single-cylinder engine works and let me take it apart.",
+      "expected_output": "Names a real engine and its bore and stroke, builds it as named parts with a cutaway casing, one accent colour on the working parts and take-apart sliders, rigs a run clip over two crank turns and an explode clip, checks it, gives the share link before importing stills, builds a captioned story with real numbers from Zolid, and explains the four strokes; no clip videos, since none was asked for.",
+      "files": [],
+      "expectations": [
+        "Names one real engine and uses its real bore and stroke in units(\"mm\"), with the project named from the first build.",
+        "Builds at least 6 named parts (piston, connecting rod, crankshaft, valves, cylinder, head) with a cut-away casing and one accent colour on the working parts.",
+        "Builds a # --- rig with slider joints for the parts that come off, a run clip covering two crank turns and an explode clip, each with lint(swept_collision=true), and reports 0 colliding intervals.",
+        "Calls look {part} or look {t, clip} and uses the measured numbers in the captions.",
+        "Calls projects {action:\"share\"} before importing any picture, and gives the link.",
+        "Builds a # --- story with one shot per part or stroke, exports it with export {format:\"mp4\"} and checks its frames.",
+        "Does not export clip videos or path-traced videos (none was asked for).",
+        "The reply explains intake, compression, power and exhaust with numbers, gives the Watch live link and lists what was simplified."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How does a mechanical clock escapement work? Show me in 3D, with the tick.",
+      "expected_output": "Builds an escape wheel, pallet fork and pendulum with real teeth and angles, rigs the swing with keys tied to the wheel's steps, adds tick sound effects on rig events, and films a story with the numbers.",
+      "files": [],
+      "expectations": [
+        "Uses a real escapement type (anchor or deadbeat) with a real tooth count.",
+        "The rig drives everything from one input (the pendulum swing) with keys or couples, with event(...) at each tick.",
+        "Adds a # --- sound stage whose effect name matches the rig event, and runs look {view:\"sound\"}.",
+        "Gives captions with numbers that come from Zolid's results (teeth, swing angle from joint_values, seconds per tick)."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make an exploded view of a planetary gearbox, parts coming off one after another, as a video.",
+      "expected_output": "Models sun, planets, ring and carrier with meshing teeth, rigs gear couples with the right ratios and a compact explode clip with stagger and order, and exports the clip as a real-time MP4 with an easing camera that moves in, checked frame by frame.",
+      "files": [],
+      "expectations": [
+        "Spaces meshing gears at m*(z1+z2)/2 and reads the Problems line with no tooth overlaps.",
+        "Uses explode(stagger=...) with order= naming the outer parts first, or keyed take-apart sliders, kept compact.",
+        "Calls export {format:\"mp4\", clip:\"explode\"} in real time (no render:\"good\") with camera keys that zoom in, and watches the encoded file before saying it is done."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Show me how a bicycle rear derailleur shifts, as a photoreal video.",
+      "expected_output": "Builds and rigs the derailleur, then before a path-traced export says how long it will take, and exports with render:\"good\".",
+      "files": [],
+      "expectations": [
+        "Tells the user the photoreal video takes minutes per second of video before starting it.",
+        "Calls export {format:\"mp4\", clip, render:\"good\"}.",
+        "Checks the encoded video's frames before saying it is ready."
+      ]
+    }
+  ]
+}
