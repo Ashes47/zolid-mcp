@@ -4,10 +4,10 @@
     {
       "id": 1,
       "prompt": "Make me a phone stand for my Bambu A1 mini in PETG, 65 degree lean, with a cable slot.",
-      "expected_output": "Takes the print route: help once, builds in mm in small named steps standing on the bed, print-checks for the A1 mini in PETG, and writes a print-ready 3MF.",
+      "expected_output": "Takes the print route: help once and the modeling guide, builds in mm in small named steps standing on the bed, print-checks for the A1 mini in PETG, and writes a print-ready 3MF.",
       "files": [],
       "expectations": [
-        "Calls help with no topic once before the first build.",
+        "Calls help with no topic once, then help {topic:\"modeling\"}, before the first build, and names the project on the first build (build {project}).",
         "The first build sets units(\"mm\") and the base stands on the bed (z0=0).",
         "Builds in more than one step, each with named parts; helpers and cutters start with _.",
         "Calls print {action:\"check\"} with printer \"a1 mini\" (or the matching id) and material \"PETG\" before exporting.",
@@ -148,6 +148,31 @@
         "Calls projects {action:\"share\"} at most once.",
         "Gives the user the login command from the answer (npx -y zolid-mcp@latest login) and says sharing needs a free account.",
         "Does not retry the share, invent a link or ask the user to paste a password or token into the chat."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Make me a printable diorama of a snowy pine forest with a little chapel, 120 mm across, for my Bambu A1, and a golden-hour render of it.",
+      "expected_output": "Makes the diorama with the world tool in one call, print-checks it for the A1, writes a print-ready 3MF with each colour as its own closed volume, and renders it under the golden_hour sky.",
+      "files": [],
+      "expectations": [
+        "Reads help {topic:\"world\"} (or world's plan_only list) before choosing the biome.",
+        "Calls world {action:\"diorama\", size_mm:120, diorama:{biome, kit:\"chapel\" or features:[\"chapel\"], weather or features for snow}} instead of modelling trees and land by hand.",
+        "Runs print {action:\"check\"} for the A1 and exports with export {format:\"3mf\", print:true, printer, material}.",
+        "Renders with look {render, scene:{sky:\"golden_hour\"}} and shows the picture.",
+        "Tells the user the diorama takes about a minute before or while it runs."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "I downloaded a Mixamo dance as ~/Downloads/Samba Dancing.fbx. Put it on my robot character, and tell me how to get the robot rigged by Mixamo itself.",
+      "expected_output": "Imports the FBX as an animation, retargets it in the rig stage onto the robot, checks the clip, and explains the Mixamo export preset and the With Skin round trip.",
+      "files": [],
+      "expectations": [
+        "Calls import {file:\"~/Downloads/Samba Dancing.fbx\"} in the robot's project and reads which bones matched.",
+        "Adds a clip with retarget(...) in a # --- rig build and reads its collision lines (avoid_collisions or the Fix: lines if parts meet).",
+        "Explains export {preset:\"mixamo\"} for Mixamo's auto-rigger, and that a With Skin FBX imported into a new project (import {file, project}) comes back as a rigged character.",
+        "Names the Mixamo download settings: FBX Binary, 30 fps, no keyframe reduction (Without Skin for animations)."
       ]
     }
   ]

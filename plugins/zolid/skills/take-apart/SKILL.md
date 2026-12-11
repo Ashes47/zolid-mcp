@@ -24,9 +24,8 @@ The bar is a product film of a machine coming apart, not a diagram: a dense, bel
 In a `# --- rig` build: joints with real ranges, `gear_couple(..., ratio=)`, `cam_couple("lift", master=, slave=)` for a valve on its cam, `loop_connect` for linkages, `sway("<first bone>")` for a hanging chain or cable. Two clips, each ending in `lint(swept_collision=true)`:
 
 - `run`: exactly one cycle of the input (two crank turns for a 4-stroke), looping; a machine with no cycle gets one loop through its modes (a drone: hover, climb, pitch forward, yaw, each its own motor speeds). A vehicle moves as a whole too: make a display stand the root and hang the body from it on a slider and a hinge or two, so it climbs and tilts as its motors change. Motion that follows from the input goes in as `keys=` from a comprehension (`keys=[(i * 0.1, <formula>) for i in range(41)]`) or a coupling. Add `event("fire", at=)` where it makes a sound and `joint_values(at=[...])` at the moments you will explain.
-- `explode`: `explode(factor=2.5, stagger=0.6)` in a looping clip: assembled at 0 s, fully apart in the middle, back at the end. Each part leaves along a way clear of the others, in an order that frees it (fasteners first, covers before what they cover), one after another, spread wide round the machine. `order=[...]` tells the story (the cover, then its screws, then the head). Wide is right: the page frames the core of the spread, fans the parts out from the middle as they leave, and lets the farthest run under its panels.
-- Clips at `fps=24` (run) and `fps=12` (explode) are enough (the page interpolates) and keep a rig of 100 parts quick; send the whole rig in one build and fix from its findings.
-- `pack_clips([run, explode])`, then 0 colliding intervals on both. Each collision comes with a ready `Fix:` line (a joint value to keep short of, or a cut for the model step): apply it as given, rebuild, repeat. Fix geometry, never hide a collision.
+- `explode`: `explode(factor=2.5, stagger=0.6)` in a looping clip: assembled at 0 s, fully apart in the middle, back at the end. Each part leaves along a way clear of the others, in an order that frees it (fasteners first, covers before what they cover), one after another, spread wide round the machine. `order=[...]` tells the story (the cover, then its screws, then the head). A drone or any radial machine takes `way="radial"` (`explode(factor=2.5, stagger=0.6, way="radial")`): its motors and props spread round the frame instead of rising in a column. Wide is right: the page frames the core of the spread, fans the parts out from the middle as they leave, and lets the farthest run under its panels.
+- Send the whole rig in one build: `pack_clips([run, explode])`, then 0 colliding intervals on both. A rig of 100 parts with both clips and the full collision check builds again and again, at the clips' usual frame rate. Each collision comes with a ready `Fix:` line: keep the joint short of the value it gives (its keys or range, with `history {action:"edit", tag:"rig", code}`), or put its `cut(box(...))` line in the model step; apply it as given, rebuild, repeat. Fix geometry, never hide a collision.
 
 ## 3. Sound, if it has a rhythm (Zolid)
 
@@ -36,7 +35,7 @@ A `# --- sound` stage with a quiet bed and effects named like the rig's events (
 
 - `look` (the four views) and `look {t, clip:"explode"}` fully apart: dense, parts where they belong, the cutaway showing the inside. Count the parts in the build result: under 50 is too few.
 - `look {part:"<name>"}` for each part you name: its size, bores, walls and mass. Ratios, speeds and angles from the rig result and `joint_values`.
-- `export {format:"glb-anim"}`: `exports/<name>-motion.glb` (named parts, joints, both clips, events). `export {format:"wav"}`: `exports/sound/`. Exports are validated: read any line the result adds.
+- `export {format:"glb-anim"}`: `exports/<name>-motion.glb` (named parts, joints, both clips, events). `export {format:"wav"}`: `exports/sound/`. Check each with `look {file:"exports/<name>"}`.
 
 ## 5. The explainer page (three.js, the default)
 

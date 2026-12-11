@@ -73,7 +73,7 @@
       "expectations": [
         "Builds at least 80 named parts from a real quad's parts list, with real sizes (frame, motor stator, prop diameter) in units(\"mm\") and library materials (carbon fibre, aluminium, copper).",
         "The run clip shows how it flies: phases for hover, climb, pitch or roll and yaw, diagonal props turning the same way and adjacent ones opposite, with speeds that change between phases.",
-        "The explode clip uses explode(factor, stagger) and both clips report 0 colliding intervals.",
+        "The explode clip uses explode(factor, stagger, way=\"radial\") so motors and props spread round the frame, and both clips report 0 colliding intervals.",
         "machine.json has live motor speeds with \"rate\": true, phases matching the run clip, and subsystems (frame, motors, props, electronics, power).",
         "Serves the page and checks it at 1440 and 390 wide, assembled and apart, before saying it works."
       ]

@@ -21,6 +21,7 @@
       "expectations": [
         "Makes sure the clip ends with lint(swept_collision=true).",
         "Reads the rig lines of the build summary and reports the colliding interval count.",
+        "Applies each collision's `Fix:` as given (the joint kept short of its value, or the cut(box(...)) line in the model step) and rebuilds.",
         "Does not say done while the rig lines say `Collisions not checked` or list hits, unless it names them as left unfixed."
       ]
     },

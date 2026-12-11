@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks the plugin's skills and their tests, with no dependencies: `node scripts/validate-skills.mjs`.
 // - SKILL.md front matter: name = folder, lowercase-hyphen, a description of at most 1024 characters.
-// - What the skills tell agents to call exists: tool names, help topics and export formats (lists below,
+// - What the skills tell agents to call exists: tool names, help topics, export formats and presets and world actions (lists below,
 //   kept in step with zolid-mcp's tool list).
 // - evals/evals.json (behaviour: prompt, expected output, expectations) for every skill, and
 //   evals/trigger-evals.json (queries that should and should not load it) for every skill the model picks.
@@ -22,6 +22,8 @@ const EXPORT_FORMATS = [
   "urdf", "mjcf", "glb-anim", "anim-svg", "sprites", "spine", "collision", "godot2d", "unity2d", "usda", "pipe", "mp4", "webm",
   "mov", "exr", "sprite-stack", "video-kit", "wav",
 ];
+const EXPORT_PRESETS = ["game", "ar", "robot", "mixamo"];
+const WORLD_ACTIONS = ["rock", "kit", "town", "terrain", "tree", "biome", "diorama", "level", "building"];
 const MIN_EACH_WAY = 3; // trigger tests: at least this many queries that should, and should not, load the skill
 
 const failures = [];
@@ -46,6 +48,8 @@ function checkMentions(name, text) {
   for (const [, tool] of text.matchAll(/`([a-z]+) \{/g)) if (!TOOLS.includes(tool)) fail(name, `\`${tool} {…}\` is not a zolid tool`);
   for (const [, topic] of text.matchAll(/help \{topic:\s*"([^"]+)"/g)) if (!HELP_TOPICS.includes(topic)) fail(name, `help topic "${topic}" does not exist`);
   for (const [, format] of text.matchAll(/format:\s*"([^"]+)"/g)) if (!EXPORT_FORMATS.includes(format)) fail(name, `export format "${format}" does not exist`);
+  for (const [, preset] of text.matchAll(/preset:\s*"([^"]+)"/g)) if (!EXPORT_PRESETS.includes(preset)) fail(name, `export preset "${preset}" does not exist`);
+  for (const [, action] of text.matchAll(/world \{action:\s*"([^"]+)"/g)) if (!WORLD_ACTIONS.includes(action)) fail(name, `world action "${action}" does not exist`);
   if (text.includes("—")) fail(name, "uses an em dash");
 }
 

@@ -44,7 +44,7 @@ Or **install as a Claude Code plugin**, in a Claude Code session:
 /plugin install zolid@zolid
 ```
 
-The plugin adds the same server, plus `/zolid` (your projects and the live view) and four skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, picture AI on your own Gemini key, and explaining how a machine works by building it as moving parts in Zolid and turning them into a three.js explainer page (labels that follow the parts, live numbers, an explode slider, a camera tour, sound; an embed snippet, or a video of the tour when asked). The plugin starts zolid-mcp with `--from=plugin`: the first time it runs on a computer, its anonymous usage counts say once that it came from the plugin (no id).
+The plugin adds the same server, plus `/zolid` (your projects and the live view) and four skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, picture AI on your own Gemini key, and explaining how a machine works by building it as moving parts in Zolid and turning them into a three.js explainer page (instrument panels with live numbers, subsystems, labels that follow the parts, X-ray, an explode, a camera tour, sound; an embed snippet, or a video of the tour when asked). The plugin starts zolid-mcp with `--from=plugin`: the first time it runs on a computer, its anonymous usage counts say once that it came from the plugin (no id).
 
 **Just the skills, for any agent** (Claude Code, Cursor, Codex and others that read agent skills), next to the MCP server above:
 
@@ -102,13 +102,13 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, worn or dusty surfaces, logos printed as decals, a backdrop colour or a transparent background) as square, wide or tall PNGs, MP4 turntables for product pages, AR on iPhone, iPad and Android |
-| **Games** | GLB with animated rigs, collision hulls (or exact mesh colliders) and LODs for Unity, Unreal and Godot, named markers for spawn points and seats, sound effects as WAV files (looping ones too), ready-made rocks and buildings, 2D tiles and backgrounds as PNGs at their own pixels, and **2D characters** as sprite sheets (with pivot and feet) or Spine |
-| **3D printing** | STL and print-ready 3MF, nine printability checks for 35 printers, auto-orient, a print layout kept apart from the model |
+| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (a physical sky with clouds at any time of day, HDRI, lights in lumens and lux, a light meter, fog, worn or dusty surfaces, logos printed as decals, a backdrop colour or a transparent background) as square, wide or tall PNGs, MP4 turntables for product pages, AR on iPhone, iPad and Android |
+| **Games** | GLB with animated rigs, collision hulls (or exact mesh colliders) and LODs for Unity, Unreal and Godot, named markers for spawn points and seats, sound effects as WAV files (looping ones too), ready-made rocks and buildings, terrain with heightmaps and splat maps, trees with LODs and wind, whole biome worlds with GPU-instanced plants, Mixamo animations in and characters rigged by Mixamo back, 2D tiles and backgrounds as PNGs at their own pixels, and **2D characters** as sprite sheets (with pivot and feet) or Spine |
+| **3D printing** | STL and print-ready 3MF (multi-colour the way Bambu Studio, OrcaSlicer or PrusaSlicer reads it), nine printability checks for 35 printers, auto-orient, a print layout kept apart from the model, printable terrain blocks (real places too), trees without supports and dioramas |
 | **Robots** | URDF and MJCF with joints that really move |
 | **CAD and CNC** | STEP, parametric sizes as sliders, technical drawings with real fits (ISO 286), laser and CNC outlines |
 | **Film and VFX tools** | USD for Houdini, Maya, Blender and Omniverse |
-| **Video** | Motion clips and camera moves as MP4 in seconds (real time, soft shadows and reflections), path-traced when you want photoreal, turntables, music and sound effects, all rendered on your machine |
+| **Video** | Motion clips and camera moves as MP4 in seconds (real time, soft shadows and reflections), path-traced when you want photoreal, under a studio or a physical sky, turntables, music and sound effects, all rendered on your machine |
 
 ## How it works
 
@@ -120,7 +120,7 @@ flowchart LR
   C --> E["Files: GLB · STL · 3MF · STEP · OBJ · USD<br>URDF · MJCF · SVG · DXF · PDF<br>MP4 · EXR · sprites · Spine"]
 ```
 
-Your agent writes **Pipe**, a small, readable 3D language it learns from one `help` call. zolid-mcp builds each step with a real 3D engine, checks it (watertight, printable, collisions), and shows it live in your browser. Every step is kept, so you can say *"make the walls 2 mm thicker"* and only that changes.
+Your agent writes **Pipe**, a small, readable 3D language it learns from Zolid's `help` guides. zolid-mcp builds each step with a real 3D engine, checks it (watertight, printable, collisions), and shows it live in your browser. Every step is kept, so you can say *"make the walls 2 mm thicker"* and only that changes.
 
 ## Local by design
 

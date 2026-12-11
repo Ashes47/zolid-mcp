@@ -10,6 +10,7 @@
     { "query": "Make a turntable video of the robot arm.", "should_trigger": true },
     { "query": "My Zolid model is too big for my printer bed, split it into pieces.", "should_trigger": true },
     { "query": "Put ZOLID embossed around my mug model.", "should_trigger": true },
+    { "query": "Print me a relief block of a mountain valley from this elevation file, with a frame and a label.", "should_trigger": true },
     { "query": "Write a Python script that renames all the PNG files in a folder.", "should_trigger": false },
     { "query": "Explain how quaternions avoid gimbal lock.", "should_trigger": false },
     { "query": "Fix the failing unit test in my React app.", "should_trigger": false },
