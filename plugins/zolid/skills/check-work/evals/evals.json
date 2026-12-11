@@ -68,6 +68,17 @@
         "Runs print {action:\"check\", printer, material} and reads any thin wall warning with its measured thinnest wall.",
         "Reports the measured wall and the print verdict, and names anything left unfixed."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Export the go-kart for Unity and tell me it's ready.",
+      "expected_output": "Runs the gates, exports the game preset for Unity, then reads the GLB it wrote with look {file} (parts, triangles, hulls, LODs, markers, size in metres) before saying it is ready.",
+      "files": [],
+      "expectations": [
+        "Exports with export {preset:\"game\", target:\"unity\"}.",
+        "Calls look {file:\"exports/<name>.glb\"} (or the path the export gave) after exporting.",
+        "Reports what the file holds (parts or nodes, triangles, collision hulls, LODs, size) and names anything missing or unexpected."
+      ]
     }
   ]
 }

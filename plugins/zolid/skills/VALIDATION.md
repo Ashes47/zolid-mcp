@@ -4,6 +4,19 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-11: plugin 0.6.0 for zolid-mcp 0.15.0
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| check-work | `56e60e7f3cce1baefdd9ddfb82111de6bd148d20c17bb8646bb7bb072dffe847` | 7 | 5 / 5 |
+| picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
+| zolid (the /zolid command) | `a31fc54515cd12cb7441e7e38095b10c045a8ad0a44052a5901ba2c877ce605f` | 1 | command only |
+| zolid-modeling | `92fc464ec99d86d850baa7f0481a9f50810c4087b64627781bb83a3386796ef5` | 11 | 9 / 5 |
+
+- Changed: zolid-modeling gains the leaner help (each guide once a session, `full:true`, `help {topic, query}` and `help {query}`, the new `look` and `history` topics; lighting moved to `help {topic:"look"}`), step numbers, a Projects section (delete by exact name or id with `confirm:true` after asking, `restore` within 30 days, signed-out projects are `local`, several zolid-mcp processes on one folder), `intended(...)`, `merge` of touching pieces with their materials, `marker(...)`, `hulls:"mesh"`, a library name with your own colour keeping its texture, `tangents(...)` and `decal_anchor(...)`, `look {t, clip}`, `look {file}`, the render as a PNG file (`export {format:"png", render, aspect, size}`), `scene.details`, `scene.lensDirt` and `scene.lensDispersion`, `world` rock `tris`, `reverse()` and radians vs degrees with `deg()`/`rad()`, rig keys, `joint_values`, `preview(clip, at)`, every clip linted, unknown options as errors, `history` edit and undo of the rig, hinge-chain retargets, `adjust(width)`, and sound files in `exports/sound/` (levelled effects, `# effects: as written`), `.glide()` and the `metallic`, `roll` and `whir` noises. check-work: gate 3 names `intended(...)`, gate 6 every clip and `look {t, clip}`, gate 8 effect levels, new gate 9 reads each export with `look {file}`. /zolid: signed-out projects are `local`. New evals: zolid-modeling 10 (delete and restore) and 11 (PNG render and export check), check-work 7 (export check). The validator knows the `look` and `history` help topics. The plugin's server starts `zolid-mcp --from=plugin`. README: the plugin's `--from=plugin`, renders as PNGs, surface detail, exact mesh colliders, markers, sound effects as WAV files, and what zolid-mcp sends signed out (usage counts unless turned off).
+- Passed: `node scripts/validate-skills.mjs`. check-work, picture-ai and zolid-modeling are byte for byte the site's `content/skills/` (zolid branch audit15).
+- Not run: the behaviour and trigger evals in a live agent session.
+
 ## 2026-12-10: plugin 0.5.0 for zolid-mcp 0.14.0
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |

@@ -2,7 +2,7 @@
   "mcpServers": {
     "zolid": {
       "command": "npx",
-      "args": ["-y", "zolid-mcp@latest"]
+      "args": ["-y", "zolid-mcp@latest", "--from=plugin"]
     }
   }
 }

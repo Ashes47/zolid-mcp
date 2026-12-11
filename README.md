@@ -44,7 +44,7 @@ Or **install as a Claude Code plugin**, in a Claude Code session:
 /plugin install zolid@zolid
 ```
 
-The plugin adds the same server, plus `/zolid` (your projects and the live view) and three skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, and picture AI on your own Gemini key.
+The plugin adds the same server, plus `/zolid` (your projects and the live view) and three skills: modeling well with Zolid, checking the work (views, reference score, print check, rig collisions, sound) before saying it's done, and picture AI on your own Gemini key. The plugin starts zolid-mcp with `--from=plugin`: the first time it runs on a computer, its anonymous usage counts say once that it came from the plugin (no id).
 
 **Just the skills, for any agent** (Claude Code, Cursor, Codex and others that read agent skills), next to the MCP server above:
 
@@ -102,8 +102,8 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, transparent backgrounds), MP4 turntables for product pages, AR on iPhone, iPad and Android |
-| **Games** | GLB with animated rigs, collision hulls and LODs for Unity, Unreal and Godot, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
+| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, worn or dusty surfaces, transparent backgrounds) as square, wide or tall PNGs, MP4 turntables for product pages, AR on iPhone, iPad and Android |
+| **Games** | GLB with animated rigs, collision hulls (or exact mesh colliders) and LODs for Unity, Unreal and Godot, named markers for spawn points and seats, sound effects as WAV files, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
 | **3D printing** | STL and print-ready 3MF, nine printability checks for 35 printers, auto-orient |
 | **Robots** | URDF and MJCF with joints that really move |
 | **CAD and CNC** | STEP, parametric sizes as sliders, technical drawings with real fits (ISO 286), laser and CNC outlines |
@@ -125,7 +125,7 @@ Your agent writes **Pipe**, a small, readable 3D language it learns from one `he
 ## Local by design
 
 - **Runs on your device.** The 3D engine runs inside zolid-mcp. Your models stay in plain folders in `~/Zolid/`.
-- **Nothing uploaded.** Signed out (the default), zolid-mcp sends nothing anywhere. It only downloads engine modules the first time a feature needs one, each checked against its sha256.
+- **Nothing uploaded.** Signed out (the default), your models never leave your machine. zolid-mcp sends only anonymous usage counts (tool calls, export formats, error kinds; never code, models, names or paths), and `npx -y zolid-mcp@latest telemetry off` stops them. It only downloads engine modules the first time a feature needs one, each checked against its sha256.
 - **No sign-up.** No account, no API key, no limits. An optional free account syncs projects between your machines.
 - **Works offline** once a feature has been used.
 

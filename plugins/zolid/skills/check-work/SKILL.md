@@ -13,12 +13,13 @@ Run these gates on the Zolid model BEFORE you tell the user it is done, and befo
 |---|---|---|
 | 1. It looks right | `look` (four views) and one more view that shows what matters (`front`, `top`, `{part}`; `style:"section"` for walls and cavities, `"scale"` for rulers) | every asked-for part is there, with the asked sizes on the `Size` line (± 1%) |
 | 2. Nothing floats | the summary's `Size … · base z …` and its `Problems` line | `base z` is 0 (within 0.01 mm) for anything that stands on a floor or a print bed, and `Problems` lists no floating part |
-| 3. No problems hidden | `look {details:true}` | every `Problems` line is fixed, or is on purpose and you can say why |
+| 3. No problems hidden | `look {details:true}` | every `Problems` line is fixed, or is on purpose, marked with `intended("overlap")` (or the check's name) and you can say why |
 | 4. Matches the pictures | `look`'s `Reference match`, each build's `Reference outline` line, or the match a sculpt or character build ends with (only with reference pictures) | within 5 points of the outline hull's score, no `missing` or `extra` line on a big area; no gain in 3 builds: `look {}` for the difference sheet, or change approach |
 | 5. Prints | `print {action:"check", printer, material}` (only for prints) | 0 failures; warnings fixed or named (thin walls give the thinnest measured, collisions say where); `Printable once laid out flat` → `print {action:"orient", apply:true}`; bigger than the bed → `print {action:"split", printer}`, then check again |
-| 6. Moving parts clear each other | the rig lines of the build summary, with `lint(swept_collision=true)` on every clip | 0 colliding intervals over the whole clip (`'lid' hits 'post' in 0 of 20 intervals`), and `clearance(a, b) >= 0.2` (mm, print-in-place) at rest |
+| 6. Moving parts clear each other | the rig lines of the build summary (every clip is checked, each line names its clip), with `lint(swept_collision=true)`; `look {t, clip}` shows a pose at any moment | 0 colliding intervals over every clip (`'lid' hits 'post' in 0 of 20 intervals`), and `clearance(a, b) >= 0.2` (mm, print-in-place) at rest |
 | 7. The video plays right | the encoded file itself, after `export {format:"mp4"}` | you watched it (below): the length and frame count you asked, the subject in frame from the first to the last frame, no black or frozen frames |
-| 8. The sound measures right | `look {view:"sound"}` (only for a project with a `# --- sound` stage); clip videos and `export {format:"wav"}` say the same | no sample that failed to load, loudness on its target, true peak at most -1.5 dBTP, the ending not cut off, no effect more than 20 ms late, no cut off the beat |
+| 8. The sound measures right | `look {view:"sound"}` (only for a project with a `# --- sound` stage); clip videos and `export {format:"wav"}` say the same | no sample that failed to load, loudness on its target, true peak at most -1.5 dBTP, the ending not cut off, no effect more than 20 ms late, no cut off the beat; effect files levelled (the wav export lists each effect's level) |
+| 9. The file holds what you meant | `look {file:"exports/<name>"}` after each export | the parts, triangles, materials, clips, hulls, markers and size in metres you expect (a GLB); the triangles and size (STL, OBJ, 3MF); the size and alpha (PNG); the length and peak (WAV) |
 
 ## Watch the video before you say it is done
 
@@ -47,4 +48,4 @@ Fix what the sound check measures (gate 8) yourself. Taste is the person's: offe
 
 ## Then say done
 
-Tell the user what you checked, with the numbers: the views you looked at, `base z`, the match score, the print verdict, the collision count, the video's length and frames, the loudness and true peak. Name anything left unfixed.
+Tell the user what you checked, with the numbers: the views you looked at, `base z`, the match score, the print verdict, the collision count, the video's length and frames, the loudness and true peak, what the exported file holds. Name anything left unfixed.

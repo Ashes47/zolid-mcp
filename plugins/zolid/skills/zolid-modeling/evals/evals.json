@@ -103,6 +103,29 @@
         "Writes a # --- paint section in build with paint(decal=...) lines using the eye-round and mouth presets.",
         "Places each decal at a point on the surface with a normal facing out, and checks the painted render or the layer lines the result lists."
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Delete my old test project, I think it's called bracket test.",
+      "expected_output": "Lists the projects to find the exact name or id, calls projects {action:\"delete\"} with it, shows the user what would be deleted, asks, and only then repeats with confirm:true; says it can be restored from the trash for 30 days.",
+      "files": [],
+      "expectations": [
+        "Finds the exact name or id (projects {action:\"list\"}) instead of guessing a near name.",
+        "Calls projects {action:\"delete\", name} without confirm first and shows the user what would go (name, steps, last change).",
+        "Repeats the call with confirm:true only after the user says yes.",
+        "Tells the user projects {action:\"restore\"} brings it back within 30 days."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Give me a 16:9 hero image of the headphones on a transparent background for our landing page, and check the GLB you export for the site.",
+      "expected_output": "Writes the render as a PNG file with export {format:\"png\", render:\"good\", aspect:\"16:9\", scene:{transparent:true}}, exports the GLB, and reads both with look {file} before saying done.",
+      "files": [],
+      "expectations": [
+        "Calls export {format:\"png\"} with render, aspect \"16:9\" and scene {transparent:true} (not only look {render}).",
+        "Exports a GLB with export {format:\"glb\"}.",
+        "Reads the exported files with look {file:\"exports/...\"} and reports what they hold (the PNG's size and alpha, the GLB's parts, triangles and size)."
+      ]
     }
   ]
 }
