@@ -7,6 +7,7 @@
     { "query": "I want an interactive 3D explainer of how a mechanical watch keeps time.", "should_trigger": true },
     { "query": "Build a cutaway of a centrifugal pump and walk me through the parts.", "should_trigger": true },
     { "query": "Make an embeddable 3D diagram of how a car differential works for my website.", "should_trigger": true },
+    { "query": "Make a quadcopter drone, explain how it flies, and let me take it apart.", "should_trigger": true },
     { "query": "Make me a phone stand I can 3D print.", "should_trigger": false },
     { "query": "How does a hash map work in Python?", "should_trigger": false },
     { "query": "Render my coffee mug model on a walnut table.", "should_trigger": false },

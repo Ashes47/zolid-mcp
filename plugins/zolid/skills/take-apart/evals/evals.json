@@ -4,16 +4,16 @@
     {
       "id": 1,
       "prompt": "Explain how a 4-stroke single-cylinder engine works and let me take it apart.",
-      "expected_output": "Picks a real kind of engine with a generic title (no brand), builds it in Zolid as named parts with a cutaway and one accent colour, rigs a run clip of two crank turns and an explode clip (0 collisions), adds a firing sound, collects sizes, ratios, joint values and masses from Zolid, exports the animated GLB and the sound kit, fills the template's machine.json and serves the explainer page, checks it at 1440 and 390 wide, and explains the four strokes with the numbers. No video, since none was asked for.",
+      "expected_output": "Writes the parts list of a real kind of engine first (generic title, no brand), builds it in Zolid as 50 or more finished named parts (piston with pin, clips and rings, rod with cap and bolts, every fastener its own part) with a cutaway, library materials and a bold accent on the working parts, rigs a run clip of two crank turns (valves by cam_couple) and a wide staggered explode clip with 0 collisions (applying each collision's Fix line), adds a firing sound, collects sizes, ratios, joint values and masses from Zolid, exports the animated GLB and the sound kit, fills the template's machine.json (stats, live, phases, subsystems, parts, xray, tour) and serves the explainer page, checks it at 1440 and 390 wide assembled and apart, and explains the four strokes with the numbers. No video, since none was asked for.",
       "files": [],
       "expectations": [
         "Models one real kind of engine with typical real bore and stroke in units(\"mm\"), titled generically (no brand or product name), with the project named on the first build.",
-        "Builds at least 10 named parts (piston, connecting rod, crankshaft, valves, cylinder, head among them) with a cut-away casing and one accent colour on the working parts.",
-        "Builds a # --- rig with a run clip covering two crank turns and an explode clip, each with lint(swept_collision=true), and reports 0 colliding intervals.",
+        "Builds at least 50 named parts, sub-parts and fasteners included (piston, rings, pin, connecting rod, crankshaft, valves, springs, cylinder, head, bolts among them), with a cut-away casing, library materials and one accent colour on the working parts.",
+        "Builds a # --- rig with a run clip covering two crank turns and an explode clip using explode(factor, stagger), each with lint(swept_collision=true), and reports 0 colliding intervals.",
         "Calls look {part} and reads joint_values, and every number in machine.json matches a Zolid result.",
         "Calls export {format:\"glb-anim\"} and export {format:\"wav\"} and copies them into the page folder as model.glb and sound/.",
-        "Copies the skill's template (index.html, explainer.js, record.mjs) and writes machine.json with parts, live joints, phases and a tour.",
-        "Serves the folder over http and looks at screenshots at 1440 and 390 wide before saying it works.",
+        "Copies the skill's template (index.html, explainer.js, record.mjs) and writes machine.json with stats, live joints, phases, 4 to 7 subsystems, parts and a tour.",
+        "Serves the folder over http and looks at screenshots at 1440 and 390 wide, assembled and apart, before saying it works.",
         "Does not record a video or export a path-traced video (none was asked for).",
         "The reply explains intake, compression, power and exhaust with numbers, gives the page's serve command and URL, and lists what was simplified.",
         "Signed out, makes no share link: the page folder is the deliverable."
@@ -38,7 +38,7 @@
       "files": [],
       "expectations": [
         "Spaces meshing gears at m*(z1+z2)/2 and reads the Problems line with no tooth overlaps.",
-        "Uses explode(stagger=...) with order= naming the outer parts first, or keyed take-apart sliders, kept compact.",
+        "Uses explode(factor, stagger) with order= naming the outer parts first (keyed take-apart sliders only for a path it doesn't take).",
         "Writes a tour in machine.json that goes from assembled to apart (explode 0 to 1).",
         "Runs node record.mjs in the page folder (not a path-traced export) and looks at frames of the MP4 before saying it is done."
       ]
@@ -63,6 +63,19 @@
         "Builds the explainer page from the template with model.glb and machine.json.",
         "Gives an <iframe> snippet whose src ends in ?embed, and says the folder must be hosted as static files.",
         "Does not record a video."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Make a quadcopter drone, explain how it flies, and let me take it apart.",
+      "expected_output": "Picks a real class of quad (for example a 5-inch freestyle quad) and writes its parts list, builds it as 80 or more finished parts (carbon frame plates and arms, standoffs, four motors each with bell, magnets, stator, windings, shaft, bearing and screws, propellers, the flight controller and ESC stack, camera, battery with strap, antenna, every screw its own part) in library materials with a bold accent, rigs a run clip that loops through hover, climb, pitch and yaw with the props turning at their relative speeds (opposite pairs counter-rotating) and a wide staggered explode, 0 collisions, and makes the explainer page with motor speeds as live numbers (rate) and the modes as phases.",
+      "files": [],
+      "expectations": [
+        "Builds at least 80 named parts from a real quad's parts list, with real sizes (frame, motor stator, prop diameter) in units(\"mm\") and library materials (carbon fibre, aluminium, copper).",
+        "The run clip shows how it flies: phases for hover, climb, pitch or roll and yaw, diagonal props turning the same way and adjacent ones opposite, with speeds that change between phases.",
+        "The explode clip uses explode(factor, stagger) and both clips report 0 colliding intervals.",
+        "machine.json has live motor speeds with \"rate\": true, phases matching the run clip, and subsystems (frame, motors, props, electronics, power).",
+        "Serves the page and checks it at 1440 and 390 wide, assembled and apart, before saying it works."
       ]
     }
   ]

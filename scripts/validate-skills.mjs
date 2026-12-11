@@ -14,8 +14,8 @@ import { fileURLToPath } from "node:url";
 const SKILLS = join(dirname(fileURLToPath(import.meta.url)), "..", "plugins", "zolid", "skills");
 const TOOLS = ["help", "build", "import", "look", "history", "export", "print", "world", "projects", "report"];
 const HELP_TOPICS = [
-  "look", "history", "deform", "curves", "uv", "remesh", "scene", "lang", "grammar", "std", "templates", "parts", "rig", "rig2d", "draw2d", "character",
-  "sculpt", "sound", "story", "materials", "pictures", "picture-ai", "import", "export", "video", "print", "projects", "world", "report",
+  "modeling", "look", "render", "history", "deform", "curves", "uv", "remesh", "scene", "lang", "grammar", "std", "templates", "parts", "rig", "rig2d", "draw2d", "character",
+  "sculpt", "sound", "story", "materials", "pictures", "picture-ai", "import", "export", "video", "print", "projects", "world", "report", "changed",
 ];
 const EXPORT_FORMATS = [
   "stl", "3mf", "glb", "step", "obj", "step-exact", "dxf", "svg", "pdf", "ai", "png", "drawing", "drawing-pdf",
