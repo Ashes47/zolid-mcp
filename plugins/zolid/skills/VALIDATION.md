@@ -4,6 +4,20 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic and export format a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-11: plugin 0.7.0 for zolid-mcp 0.16.0
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| check-work | `fcba569cc1196c3bd76165ecf578d535b832d2d0cdf2bdbc97062495d1b99e16` | 7 | 5 / 5 |
+| picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
+| take-apart | `b84aaa88e7d320c2fad58ab46559d5091c5e05384be3034eb373441ec52533b6` | 5 | 6 / 6 |
+| zolid (the /zolid command) | `a31fc54515cd12cb7441e7e38095b10c045a8ad0a44052a5901ba2c877ce605f` | 1 | command only |
+| zolid-modeling | `bd111e07b222fd95dede905082f91fa78029746b5bc4042612c3da7df5e531fa` | 13 | 9 / 5 |
+
+- Changed: zolid-modeling gains the "Changed recently" list in plain help (it wins over older notes), help search op by op, `help {topic:"draw2d"}`, refused options (`as` on copy, `hulls` without a game or robot preset), a route for 2D art in px (`export {code, format:"png"}`, transparent unless `bg=`, `options:{name}` or the artboard's name, `look {file, size}`), sprite sheets with `pivot` and `feet` and `frame_size:[w, h]`, real-time clip and camera videos by default (`scene.backdrop`, `scene.motionBlur`; `render:"good"` path traced, with a time warning), `png` without `render` as the outline, the EXR made on export, `a - b` and `a + b` with pipes on an operand, `sweep(up=, frame=)`, `mat(..., library=false)`, a part's mass in `look {part}`, `look {t}` with `focus`, `aspect` and `style`, a clip moment as a PNG file (`export {format:"png", render, clip, t}`), where parts are at a moment in words, `scene.decals` and `scene.sampleFocus`, `print {action:"arrange"}`, rig code with expressions and the model's values, `[t, v]` keys, `ease="spline"`, looping `from/to` going there and back, `joint_ranges()`, `gear_pair`, `cam_couple`, `explode()` planning the take-apart, `# loop:` effects and `.tail()`, export names after the project (and a rename), `projects {action:"copy", name}`, and sharing needs a free account (`[NEEDS_ACCOUNT]` with the login command). check-work: gate 5 reads a print layout, gate 6 `look {t, clip, part}` and `joint_ranges()`, gate 7 a real-time video's six frames are not the check, gate 9 shows PNG and SVG pictures. take-apart (where 0.16 contradicted it): `gear_pair` for meshing gears, rig keys as comprehensions (rig code reads expressions and the model's values; no pasting literal tuples), a valve by `cam_couple`, `explode(factor, stagger)` plans the disassembly (keyed sliders only for another path), `exports/<name>-motion.glb`. New evals: zolid-modeling 12 (2D tiles in px) and 13 (share signed out). The validator knows the `draw2d` help topic. README: decals and a backdrop colour on renders, looping sound effects, 2D tiles as PNGs, sprite pivots and feet, print layouts, real-time videos, share links need the free account.
+- Passed: `node scripts/validate-skills.mjs`. picture-ai and the take-apart template are byte for byte the site's `content/skills/` (zolid branch next); check-work, take-apart and zolid-modeling are ahead of the site's copies until they are mirrored.
+- Not run: the behaviour and trigger evals in a live agent session.
+
 ## 2026-12-11: take-apart 2, a three.js explainer page (plugin 0.16)
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |

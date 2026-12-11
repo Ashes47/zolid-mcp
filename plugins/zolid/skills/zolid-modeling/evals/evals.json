@@ -126,6 +126,29 @@
         "Exports a GLB with export {format:\"glb\"}.",
         "Reads the exported files with look {file:\"exports/...\"} and reports what they hold (the PNG's size and alpha, the GLB's parts, triangles and size)."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "Draw me a row of 8 grass tiles for my 2D platformer, 64 px each, with a scalloped top edge and a transparent background.",
+      "expected_output": "Writes the tiles as a 2D drawing in px and exports it with export {code, format:\"png\"}: a 512 x 64 transparent PNG named after the artboard or options.name, then looks at the file.",
+      "files": [],
+      "expectations": [
+        "Reads help {topic:\"draw2d\"} (or a help query for it) before drawing.",
+        "The 2D code sets artboard(..., units=\"px\") at 512 by 64 with no background colour, and draws the tiles with a def or a comprehension (wave(...) for the scalloped edge).",
+        "Exports with export {format:\"png\", code} (not a render) and names the file with options {name} or the artboard's name.",
+        "Checks the PNG with look {file:\"exports/...\"} and reports its size and that it is transparent."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Share the robot arm so my friend can see it. I never signed in to Zolid.",
+      "expected_output": "Calls projects {action:\"share\"} once; signed out it answers [NEEDS_ACCOUNT] with the login command, which the agent gives to the user without retrying or asking for credentials.",
+      "files": [],
+      "expectations": [
+        "Calls projects {action:\"share\"} at most once.",
+        "Gives the user the login command from the answer (npx -y zolid-mcp@latest login) and says sharing needs a free account.",
+        "Does not retry the share, invent a link or ask the user to paste a password or token into the chat."
+      ]
     }
   ]
 }

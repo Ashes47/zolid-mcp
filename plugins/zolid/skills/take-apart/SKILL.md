@@ -15,14 +15,14 @@ Read `help` once, then `help {topic:"rig"}`, and `help {topic:"sound"}` if it ha
 - `units("mm")`, real sizes, one named part per real part (`piston`, `conrod`, `intake_valve`), 12 to 30 of them; helpers and cutters start with `_`. Detail where the eye goes: fillets, fins, bolts (`use("std")`), bearings, ring grooves. Plain blocks read as a toy.
 - Cut a quarter out of the casing (`cut(box(...))`) so the working parts show in place.
 - Palette: warm light neutrals for casings, graphite for structure, `"steel"`/`"brass"` for shafts and gears, and one accent only on the parts that do the work. Give every part its real library material, recoloured where the palette needs it (`mat("aluminium", color=(0.91, 0.33, 0.11))` for an accent piston): a library name keeps its density, so `look {part}` weighs it right.
-- Meshing gears: centres `m*(z1+z2)/2` apart and one gear turned half a tooth (`rot(0, 0, 180/z)`). Moving parts keep 0.2 mm apart. Read every Problems line: real fits get `intended("overlap")`, fix the rest.
+- Meshing gears: `gear_pair(z1, z2, m=, h=, at=)` places both at the centre distance, turned to mesh (two plain `gear()` copies can land tooth on tooth). Moving parts keep 0.2 mm apart. Read every Problems line: real fits get `intended("overlap")`, fix the rest.
 
 ## 2. Rig it (Zolid)
 
 In a `# --- rig` build: joints with real ranges, `gear_couple(..., ratio=)`, `loop_connect` for linkages, and two clips, each ending in `lint(swept_collision=true)`:
 
-- `run`: exactly one cycle of the input (two crank turns for a 4-stroke), looping. Motion that follows from the input (a piston from the crank, a valve from its cam) goes in as `keys=`. Rig code takes literal numbers only: compute the list in a model step (`_k = [(i * 0.1, <formula>) for i in range(41)]`, `echo(_k)`) and paste it with each `[t, v]` written `(t, v)`. Add `event("fire", at=)` where it makes a sound and `joint_values(at=[...])` at the moments you will explain.
-- `explode`: assembled at 0 s, fully apart in the middle, back together at the end. Give each part that comes off a slider joint along the way it comes off (parented as assembled: plug on head, head on block) and key them outside-in, each out about its own size (a part flung far shrinks everything else on the page). `explode(stagger=0.6, order=[...])` works for open assemblies; nested ones need the keyed sliders.
+- `run`: exactly one cycle of the input (two crank turns for a 4-stroke), looping. Motion that follows from the input (a piston from the crank) goes in as `keys=`; a valve follows its cam with `cam_couple("lift", master=, slave=)`. Rig code has Pipe's expressions and reads the model's values (read-only), so write the keys as a comprehension: `keys=[(i * 0.1, <formula>) for i in range(41)]`. Add `event("fire", at=)` where it makes a sound and `joint_values(at=[...])` at the moments you will explain.
+- `explode`: assembled at 0 s, fully apart in the middle, back together at the end. `explode(factor=1.8, stagger=0.6)` in a looping clip does this as by hand: each part along a way clear of the others, in an order that frees it (a plug before its head), back in assembly order. Keep each part out about its own size (a part flung far shrinks everything else on the page); key slider joints (parented as assembled, outside-in) only for a path it doesn't take.
 - `pack_clips([run, explode])`, then 0 colliding intervals on both clips. Fix geometry, never hide a collision.
 
 ## 3. Sound, if it has a rhythm (Zolid)
@@ -33,7 +33,7 @@ A `# --- sound` stage with a quiet bed and effects named like the rig's events (
 
 - `look` (the four views) and `look {t, clip:"explode"}` fully apart: parts where they belong, the cutaway showing the inside.
 - `look {part:"<name>"}` for each part you name: its size, bores, walls and mass (`Mass: 212 g (aluminium, 2.7 g/cm³), solid.`; a part of a material of your own weighs as PLA, and says so). Ratios and angles from the rig result and `joint_values`.
-- `export {format:"glb-anim"}`: `exports/<id>-motion.glb`, the named parts, joints and both clips with their events (no colliders, no LODs). `export {format:"wav"}`: `exports/sound/` (music.wav, effects/<name>.wav, sound.json).
+- `export {format:"glb-anim"}`: `exports/<name>-motion.glb`, the named parts, joints and both clips with their events (no colliders, no LODs). `export {format:"wav"}`: `exports/sound/` (music.wav, effects/<name>.wav, sound.json).
 
 ## 5. The explainer page (three.js, the default)
 

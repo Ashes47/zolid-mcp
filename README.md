@@ -102,13 +102,13 @@ You need [Node.js](https://nodejs.org) 20 or newer. More: [Connect your agent](h
 
 | For | You get |
 |---|---|
-| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, worn or dusty surfaces, transparent backgrounds) as square, wide or tall PNGs, MP4 turntables for product pages, AR on iPhone, iPad and Android |
-| **Games** | GLB with animated rigs, collision hulls (or exact mesh colliders) and LODs for Unity, Unreal and Godot, named markers for spawn points and seats, sound effects as WAV files, ready-made rocks and buildings, and **2D characters** as sprite sheets or Spine |
-| **3D printing** | STL and print-ready 3MF, nine printability checks for 35 printers, auto-orient |
+| **The web** | GLB with real materials and textures, painted decals, gradients and brush strokes baked into the texture, path-traced renders with your own lighting (HDRI, lights in lumens and lux, a light meter, fog, worn or dusty surfaces, logos printed as decals, a backdrop colour or a transparent background) as square, wide or tall PNGs, MP4 turntables for product pages, AR on iPhone, iPad and Android |
+| **Games** | GLB with animated rigs, collision hulls (or exact mesh colliders) and LODs for Unity, Unreal and Godot, named markers for spawn points and seats, sound effects as WAV files (looping ones too), ready-made rocks and buildings, 2D tiles and backgrounds as PNGs at their own pixels, and **2D characters** as sprite sheets (with pivot and feet) or Spine |
+| **3D printing** | STL and print-ready 3MF, nine printability checks for 35 printers, auto-orient, a print layout kept apart from the model |
 | **Robots** | URDF and MJCF with joints that really move |
 | **CAD and CNC** | STEP, parametric sizes as sliders, technical drawings with real fits (ISO 286), laser and CNC outlines |
 | **Film and VFX tools** | USD for Houdini, Maya, Blender and Omniverse |
-| **Video** | Path-traced turntables and motion clips as MP4 with music and sound effects, rendered on your machine |
+| **Video** | Motion clips and camera moves as MP4 in seconds (real time, soft shadows and reflections), path-traced when you want photoreal, turntables, music and sound effects, all rendered on your machine |
 
 ## How it works
 
@@ -126,7 +126,7 @@ Your agent writes **Pipe**, a small, readable 3D language it learns from one `he
 
 - **Runs on your device.** The 3D engine runs inside zolid-mcp. Your models stay in plain folders in `~/Zolid/`.
 - **Nothing uploaded.** Signed out (the default), your models never leave your machine. zolid-mcp sends only anonymous usage counts (tool calls, export formats, error kinds; never code, models, names or paths), and `npx -y zolid-mcp@latest telemetry off` stops them. It only downloads engine modules the first time a feature needs one, each checked against its sha256.
-- **No sign-up.** No account, no API key, no limits. An optional free account syncs projects between your machines.
+- **No sign-up.** No account, no API key, no limits. An optional free account syncs projects between your machines and gives share links.
 - **Works offline** once a feature has been used.
 
 ## Try asking
