@@ -4,6 +4,20 @@ Newest first. Each entry says which skill files were checked (SHA-256 of each SK
 
 How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks each skill's front matter (name = folder, a description of at most 1024 characters), that every tool, help topic, export format, export preset and world action a skill or eval names exists in zolid-mcp, no em dashes, `evals/evals.json` (behaviour: prompt, expected output, expectations) for every skill, and `evals/trigger-evals.json` (at least 3 queries that should and 3 that should not load the skill) for every skill the model picks itself. Behaviour evals are run by hand in a fresh agent session with zolid-mcp connected: give the prompt, then grade each expectation as met or not, and add an entry here.
 
+## 2026-12-12: plugin 0.11.0 for zolid-mcp 0.20.0
+
+| Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
+|---|---|---|---|
+| check-work | `6125c47688adf3eee6a025838244e0d93b85e0719c9355e78f7dd9a2edb5624a` | 7 | 5 / 5 |
+| picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
+| take-apart | `a5ee4525216512eff7b8407d84477a592d42723dd1a816bdc95bf0420005e812` | 6 | 7 / 6 |
+| zolid (the /zolid command) | `a31fc54515cd12cb7441e7e38095b10c045a8ad0a44052a5901ba2c877ce605f` | 1 | command only |
+| zolid-modeling | `9fab9de8c08c711e294eedc317ef53e3eba4243fffb74a250d07460cb02fd068` | 15 | 10 / 5 |
+
+- Changed: zolid-modeling: a plain list of shapes is a part (no add([...]) advice); while a call is "Still working", help, report and the project list still answer and `projects {action:"cancel"}` stops it; `world {at, rot}` places a rock (and other world parts); `look {t}` without render is one quick real-time frame (`render` path traces it); clearer library-material note (`library=false`).
+- Passed: `node scripts/validate-skills.mjs`. Every SKILL.md is byte for byte the site's `content/skills/` (zolid main, 0.20.0).
+- Not run: the behaviour and trigger evals in a live agent session.
+
 ## 2026-12-12: plugin 0.10.0 for zolid-mcp 0.19.0
 
 | Skill | SHA-256 of SKILL.md | Behaviour evals | Trigger queries (should / should not) |
