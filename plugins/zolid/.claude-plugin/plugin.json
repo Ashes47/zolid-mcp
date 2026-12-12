@@ -1,7 +1,7 @@
 {
   "name": "zolid",
   "displayName": "Zolid",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Free, local 3D studio for your agent: build, look, print-check and export real 3D (GLB, STL, 3MF, URDF, STEP, MP4) through zolid-mcp, watched live in your browser.",
   "author": {
     "name": "Zolid",
