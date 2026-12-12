@@ -10,7 +10,7 @@ How to check: `node scripts/validate-skills.mjs` (no dependencies). It checks ea
 |---|---|---|---|
 | check-work | `6125c47688adf3eee6a025838244e0d93b85e0719c9355e78f7dd9a2edb5624a` | 7 | 5 / 5 |
 | picture-ai | `f0c96da3dfa7f5a912990c9759558c69eb788fc9319818f9c2eeb22514bb75eb` | 2 | 4 / 4 |
-| take-apart | `01515abb712a49c28c48be79f39605e497466c95f5e0cf9d2694f31dd96733df` | 6 | 7 / 6 |
+| take-apart | `5c9355f55c95a4df04f649c7f2e5935bd9452de0fdf74ae05eedad052eb7c01c` | 6 | 7 / 6 |
 | zolid (the /zolid command) | `a31fc54515cd12cb7441e7e38095b10c045a8ad0a44052a5901ba2c877ce605f` | 1 | command only |
 | zolid-modeling | `45540b27b83608297bbba557005016014357aa17af18e56149ef8bbbaecf8d24` | 15 | 10 / 5 |
 
